@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>みんなの買い物リスト</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#1a1412);--ink:light-dark(#221a17,#f4ece8);--mut:light-dark(#76665f,#b3a39b);
+--red:#d63a22;--redd:light-dark(#d63a22,#8f2414);--yel:#ffc93c;--line:light-dark(#eee3de,#3a2d29);--card:light-dark(#fff8f4,#241c19)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Zen Maru Gothic","Hiragino Maru Gothic ProN",system-ui,sans-serif;overflow-x:clip}
+header{background:var(--redd);color:#fff;padding:28px 16px 84px}
+.w{max-width:1120px;margin:0 auto}
+h1{font-size:clamp(32px,7vw,48px);line-height:1.05;margin:0 0 8px;font-weight:900}
+.sub{margin:0;opacity:.92;font-size:15px}
+.hb{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
+#share{background:#fff;color:#8f2414;padding:0 16px}
+#start{max-width:560px;margin:-60px auto 0;padding:0 16px 80px}
+#start div{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:24px;box-shadow:0 8px 24px #0002}
+#start h2{font-size:22px;color:var(--ink);margin:0 0 8px}
+#start p{margin:0 0 16px;color:var(--mut)}
+#newl{background:var(--red);color:#fff;padding:0 22px;min-height:48px}
+#st{display:inline-block;background:#0003;border-radius:99px;padding:2px 12px;font-size:13px}
+.lay{max-width:1120px;margin:-60px auto 0;padding:0 16px 120px;display:grid;gap:14px}
+main{min-width:0}
+@media(min-width:860px){.lay{grid-template-columns:270px minmax(0,1fr);gap:24px;align-items:start}
+#mem{position:sticky;top:16px;max-height:calc(100vh - 32px);overflow:auto}
+#mlist{flex-direction:column}.mchip{justify-content:space-between}}
+#f{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:14px;display:grid;grid-template-columns:minmax(0,1fr) 84px;gap:10px;box-shadow:0 8px 24px #0002}
+input,select,button{font:inherit;font-size:16px;color:inherit}
+input,select{min-height:48px;border:2px solid var(--line);border-radius:12px;padding:0 12px;background:var(--bg);width:100%}
+input:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+#name{grid-column:1/-1;font-size:18px}
+.row2{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:10px}
+button{min-height:44px;border:0;border-radius:12px;cursor:pointer;font-weight:700}
+#add{background:var(--red);color:#fff;padding:0 22px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:22px 0 6px}
+#q{flex:1 1 180px;min-height:44px}
+.ghost{background:transparent;border:2px solid var(--line);padding:0 14px;color:var(--mut)}
+.count{font-weight:700}
+h2{font-size:15px;color:var(--mut);margin:22px 0 6px;font-weight:700;display:flex;gap:8px;align-items:center}
+h2 i{width:12px;height:12px;border-radius:4px;display:inline-block}
+ul{list-style:none;margin:0;padding:0}
+li{display:grid;grid-template-columns:44px minmax(0,1fr) auto 44px;grid-template-areas:"ck tx ctl del";align-items:center;gap:4px 12px;border-bottom:1px dashed var(--line);padding:6px 0}
+li>.ck{grid-area:ck}li>.tx{grid-area:tx}li>.ctl{grid-area:ctl;display:flex;gap:8px;align-items:center}li>.del{grid-area:del}
+#sug li{display:flex}
+@media(max-width:560px){li{grid-template-areas:"ck tx del" ". ctl ."; grid-template-columns:44px minmax(0,1fr) 44px}li>.ctl{justify-self:start}}
+.ck{flex:none;width:44px;height:44px;border-radius:50%;background:transparent;border:3px solid var(--line);display:grid;place-items:center;padding:0}
+li.done .ck{background:var(--yel);border-color:var(--yel)}
+li.done .ck::after{content:"";width:14px;height:8px;border:solid #221a17;border-width:0 0 3px 3px;transform:rotate(-45deg) translate(1px,-2px)}
+.tx{flex:1;cursor:pointer}
+.nm{font-size:18px;font-weight:700;overflow-wrap:anywhere}
+li.done .nm{text-decoration:line-through;text-decoration-thickness:2px;color:var(--mut)}
+.sv{font-size:15px;font-style:italic;color:light-dark(#2e6f9e,#8cc4ec);font-weight:500;overflow-wrap:anywhere}
+.meta{font-size:13px;color:var(--mut)}
+.qty{flex:none;background:var(--card);border:2px solid var(--line);border-radius:99px;padding:0 10px;font-size:14px;font-weight:700}
+.edit{flex:none;min-height:44px;border-radius:99px;padding:0 12px;font-size:13px;background:transparent;border:2px solid var(--line);color:var(--mut)}
+.ef{display:grid;gap:10px}
+.ef label{display:grid;gap:4px;font-size:14px;color:var(--mut);font-weight:700}
+.ef .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+#esave{background:var(--red);color:#fff;padding:0 22px}
+.home{flex:none;min-height:44px;border-radius:99px;padding:0 12px;font-size:13px;background:transparent;border:2px solid var(--line);color:var(--mut);max-width:13em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.home.on{background:#2e7fb8;border-color:#2e7fb8;color:#fff}
+.sh{flex:none;min-height:44px;border-radius:99px;padding:0 12px;font-size:13px;background:transparent;border:2px solid var(--line);color:var(--mut)}
+.sh.on{background:#2e7fb8;border-color:#2e7fb8;color:#fff}
+dialog{border:0;border-radius:20px;padding:20px;background:var(--bg);color:var(--ink);width:min(420px,calc(100% - 32px));box-shadow:0 12px 40px #0006}
+dialog::backdrop{background:#0007}
+dialog h3{margin:0 0 4px;font-size:20px;overflow-wrap:anywhere}
+dialog p{margin:0 0 12px;color:var(--mut);font-size:14px}
+#bm{display:flex;flex-wrap:wrap;gap:8px}
+#bm button{min-height:48px;padding:0 18px;border-radius:99px;background:var(--card);border:2px solid var(--line);font-weight:700;max-width:100%;overflow-wrap:anywhere}
+#bm button.on{background:#2e7fb8;border-color:#2e7fb8;color:#fff}
+#bm .none{font-weight:500;color:var(--mut)}
+.bnew{display:flex;gap:8px;margin-top:12px}
+#bnewb,#madd{flex:none;background:#2e7fb8;color:#fff;padding:0 16px}
+#mem{background:light-dark(#e8f1f8,#16232d);border:2px solid light-dark(#cfe0ee,#24384a);border-radius:20px;padding:16px;box-shadow:0 8px 24px #0002}
+#mem .hint{font-size:13px;color:var(--mut);margin:12px 0 0}
+#mem h3{margin:0 0 10px;font-size:17px}
+#mlist{display:flex;flex-wrap:wrap;gap:8px}
+.mchip{display:inline-flex;align-items:center;background:#2e7fb8;color:#fff;border-radius:99px;padding-left:16px;font-weight:700;max-width:100%}
+.mchip span{overflow-wrap:anywhere}
+.mchip button{background:transparent;color:#fff;width:44px;font-size:20px;line-height:1}
+.mnone{color:var(--mut);font-size:14px;margin:0}
+#mf{display:flex;gap:8px;margin-top:12px}
+h2.hm{color:#2e7fb8}
+.del{flex:none;width:44px;background:transparent;color:var(--mut);font-size:22px;line-height:1}
+.del:hover{color:var(--red)}
+.empty{text-align:center;color:var(--mut);padding:40px 0}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);width:max-content;background:var(--ink);color:var(--bg);border-radius:14px;padding:8px 8px 8px 16px;display:none;gap:12px;align-items:center;max-width:calc(100% - 32px);box-shadow:0 8px 24px #0004}
+#toast{pointer-events:none}#tmsg{overflow-wrap:anywhere}#toast button{pointer-events:auto;flex:none;white-space:nowrap;background:var(--yel);color:#221a17;padding:0 14px}
+#ai{margin-top:14px;background:var(--card);border:2px dashed var(--line);border-radius:20px;padding:14px}
+#ai[hidden]{display:none}
+#ai h3{margin:0 0 10px;font-size:17px}
+.aif{display:grid;grid-template-columns:minmax(0,1fr) 110px auto;gap:10px}
+#go{background:var(--yel);color:#221a17;padding:0 18px}
+#go:disabled,#addSel:disabled{opacity:.5;cursor:default}
+#aimsg{font-size:14px;color:var(--mut);margin:10px 0 0}
+#sug li{gap:10px;padding:4px 0}
+#sug label{display:flex;align-items:center;gap:12px;flex:1;cursor:pointer;min-height:44px}
+#sug input{width:22px;height:22px;min-height:0;flex:none;accent-color:var(--red)}
+.sugbar{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+#addSel{background:var(--red);color:#fff;padding:0 18px}
+.dish{display:inline-block;white-space:nowrap;vertical-align:2px;font-size:12px;background:var(--yel);color:#221a17;border-radius:6px;padding:0 6px;margin-inline-start:4px}
+@media(max-width:480px){.aif{grid-template-columns:minmax(0,1fr) 96px}#go{grid-column:1/-1}}
+.note{font-size:13px;color:var(--mut);margin-top:28px}
+@media(max-width:480px){.row2{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}#add{grid-column:1/-1}}
+@media(prefers-reduced-motion:no-preference){li{transition:opacity .2s}}
+</style>
+</head>
+<body>
+<header><div class="w">
+<h1>みんなの買い物リスト</h1>
+<p class="sub">このリストのリンクを持っている人なら、誰でもサインインなしで追加・チェックできます。</p>
+<div class="hb"><span id="st">接続中…</span><button id="share" type="button" hidden>招待リンクをコピー</button></div>
+</div></header>
+<section id="start" hidden><div>
+<h2>リストを作りましょう</h2>
+<p>新しい買い物リストを作ると、そのリスト専用のリンクができます。リンクを送った人は、サインインなしで一緒に使えます。</p>
+<button id="newl" type="button">新しいリストを作る</button>
+<p id="startmsg" style="margin:12px 0 0"></p>
+</div></section>
+<div class="lay" id="app" hidden>
+<aside id="mem" aria-label="メンバー">
+<h3>メンバー</h3>
+<div id="mlist"></div>
+<form id="mf" autocomplete="off"><input id="mname" placeholder="名前を入力" maxlength="20" aria-label="メンバーの名前" required><button id="madd" type="submit">追加</button></form>
+<p class="hint">ここに登録した人から、「家にある」の担当を選べます。</p>
+</aside>
+<main>
+<form id="f" autocomplete="off">
+<input id="name" placeholder="買うものを入力(例:牛乳)" maxlength="60" required aria-label="品名">
+<input id="qty" placeholder="数量" maxlength="12" aria-label="数量">
+<div class="row2">
+<select id="cat" aria-label="カテゴリ"></select>
+<select id="who" aria-label="あなたは誰?"></select>
+<button id="add" type="submit">追加</button>
+</div>
+</form>
+<section id="ai" hidden>
+<h3>料理から材料を追加</h3>
+<form id="af" class="aif" autocomplete="off">
+<input id="dish" placeholder="料理名(例:肉じゃが)" maxlength="40" required aria-label="料理名">
+<select id="srv" aria-label="何人前"></select>
+<button id="go" type="submit">材料を出す</button>
+</form>
+<p id="aimsg">料理名と人数を入れると、必要な材料の目安を出します。追加する前に選び直せます。</p>
+<div id="sugw" hidden>
+<ul id="sug"></ul>
+<div class="sugbar"><button id="addSel" type="button">選んだ材料を追加</button><button class="ghost" id="cancel" type="button">やめる</button></div>
+</div>
+</section>
+<div class="bar">
+<input id="q" type="search" placeholder="リスト内を検索" aria-label="検索">
+<button class="ghost" id="svt" type="button" aria-pressed="true">スウェーデン語を表示中</button>
+<button class="ghost" id="svfill" type="button" hidden>スウェーデン語を付ける</button>
+<button class="ghost" id="hide" type="button" aria-pressed="false">済みを隠す</button>
+<button class="ghost" id="merge" type="button">同じ材料をまとめる</button>
+<button class="ghost" id="clear" type="button">済みを削除</button>
+</div>
+<div class="count" id="count"></div>
+<div id="list"></div>
+<p class="note">「編集」で品名・数量・カテゴリを直せます。品名をタップすると購入済み(持参するものは用意済み)になります。もう一度タップで戻せます。「家にある」を押して持っている人を選ぶと、買わずにその人が家から持ってくるものとして別にまとめられます。</p>
+</main>
+</div>
+<dialog id="ed" aria-labelledby="et">
+<h3 id="et">品物を編集</h3>
+<form class="ef" id="ef" autocomplete="off">
+<label>品名<input id="ename" maxlength="60" required></label>
+<div class="two"><label>数量<input id="eqty" maxlength="30" placeholder="例:2個"></label><label>カテゴリ<select id="ecat"></select></label></div>
+<label>スウェーデン語<input id="esv" maxlength="60" placeholder="例:mjölk" lang="sv"></label>
+<label>料理名のラベル(なくても可)<input id="edish" maxlength="40" placeholder="例:肉じゃが"></label>
+<div class="sugbar"><button id="esave" type="submit">保存</button><button class="ghost" id="ecl" type="button">キャンセル</button></div>
+</form>
+</dialog>
+<dialog id="bd" aria-labelledby="bt">
+<h3 id="bt"></h3>
+<p>持っている人を選んでください。その人が家から持ってきます。</p>
+<div id="bm"></div>
+<div class="bnew"><input id="bnew" placeholder="メンバーを追加して選ぶ" maxlength="20" aria-label="新しいメンバーの名前"><button id="bnewb" type="button">追加</button></div>
+<div class="sugbar"><button class="ghost" id="bbuy" type="button">買うものにする</button><button class="ghost" id="bcl" type="button">キャンセル</button></div>
+</dialog>
+<div id="toast" role="status"><span id="tmsg"></span><button id="undo" type="button">元に戻す</button></div>
+<script>
+{
+const CATS=[["野菜・果物","#3f9a3a"],["肉・魚","#d63a22"],["乳製品・卵","#f2b705"],["パン・米・麺","#b07a3c"],["調味料・飲料","#2e7fb8"],["日用品","#8a5cc2"],["その他","#8a8a8a"]];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const ls={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+$("cat").innerHTML=CATS.map(([c])=>`<option>${c}</option>`).join("");
+$("cat").value=ls.get("sl-cat")||CATS[0][0];
+let showSv=ls.get("sl-sv")!=="0";
+let items=new Map(),hideDone=ls.get("sl-hide")==="1",undoFn=null,tt;
+$("hide").setAttribute("aria-pressed",hideDone);$("hide").textContent=hideDone?"済みを表示":"済みを隠す";
+
+// local fallback store when shared db isn't available
+let members=new Map();
+const store=c=>c==="members"?members:items;
+const local={load(c){try{return JSON.parse(ls.get("sl-"+c)||"[]")}catch(e){return[]}},save(c){ls.set("sl-"+c,JSON.stringify([...store(c)].map(([id,v])=>({id,...v}))))}};
+
+const status=t=>$("st").textContent=t;
+const rid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+const fmtT=t=>{const d=new Date(t);if(isNaN(d))return"";const n=new Date();return d.toDateString()===n.toDateString()?`今日 ${d.getHours()}:${String(d.getMinutes()).padStart(2,"0")}`:`${d.getMonth()+1}/${d.getDate()}`};
+
+function render(){
+  const q=$("q").value.trim().toLowerCase();
+  const all=[...items].map(([id,v])=>({id,...v}));
+  const buyL=all.filter(i=>!i.done&&!i.home).length,homeL=all.filter(i=>!i.done&&i.home).length;
+  $("count").textContent=all.length?`買うもの 残り ${buyL} 品 ・ 家から持参 残り ${homeL} 品`:"";
+  let vis=all.filter(i=>(!hideDone||!i.done)&&(!q||(String(i.name)+" "+String(i.sv||"")).toLowerCase().includes(q)));
+  if(!vis.length){$("list").innerHTML=`<p class="empty">${all.length?"該当する品物はありません":"まだ何もありません。上から追加してください。"}</p>`;return}
+  const order=CATS.map(c=>c[0]);
+  const srt=(a,b)=>(a.done-b.done)||(a.at-b.at);
+  const row=i=>`<li class="${i.done?"done":""}" data-id="${esc(i.id)}">
+<button class="ck" data-a="t" aria-label="${esc(i.name)}を${i.done?"未完了に戻す":(i.home?"用意済み":"購入済み")+"にする"}"></button>
+<div class="tx" data-a="t"><div class="nm">${esc(i.name)}${i.dish?`<span class="dish">${esc(i.dish)}</span>`:""}</div>${showSv&&i.sv?`<div class="sv" lang="sv">${esc(i.sv)}</div>`:""}<div class="meta">${i.by?esc(i.by)+" ・ ":""}${esc(fmtT(i.at))}${i.done&&i.doneBy?" ・ "+esc(i.doneBy)+(i.home?"が用意済み":"が購入"):""}</div></div>
+<div class="ctl">${i.qty?`<span class="qty">${esc(i.qty)}</span>`:""}
+<button class="home${i.home?" on":""}" data-a="h" aria-label="${esc(i.name)}を持ってくる人を${i.home?"変更":"決める"}">${i.home?esc(i.bring?i.bring+"が持参":"持参:未定"):"家にある"}</button>
+<button class="edit" data-a="e" aria-label="${esc(i.name)}を編集">編集</button></div>
+<button class="del" data-a="d" aria-label="${esc(i.name)}を削除">×</button></li>`;
+  const buy=CATS.map(([c,col])=>{
+    const g=vis.filter(i=>!i.home&&(order.includes(i.cat)?i.cat:"その他")===c).sort(srt);
+    return g.length?`<h2><i style="background:${col}"></i>${esc(c)}(${g.length})</h2><ul>${g.map(row).join("")}</ul>`:"";
+  }).join("");
+  const hv=vis.filter(i=>i.home);
+  const people=[...new Set(hv.map(i=>i.bring||""))].sort((a,b)=>{const o=mnames(),ia=a===""?1e9:(o.indexOf(a)+1||1e8),ib=b===""?1e9:(o.indexOf(b)+1||1e8);return ia-ib||a.localeCompare(b,"ja")});
+  const home=hv.length?`<h2 class="hm" style="font-size:18px;margin-top:32px">家から持ってくるもの</h2>`+people.map(p=>{
+    const g=hv.filter(i=>(i.bring||"")===p).sort(srt);
+    return `<h2 class="hm"><i style="background:#2e7fb8"></i>${esc(p||"担当未定")} ・ 残り ${g.filter(i=>!i.done).length} / ${g.length}品</h2><ul>${g.map(row).join("")}</ul>`;
+  }).join(""):"";
+  $("list").innerHTML=(buy?`<h2 style="font-size:18px;margin-top:8px">買うもの</h2>`+buy:"")+home;
+}
+
+// ---- サーバー(Supabase Edge Function) ----
+const API="https://ndpcwycgpsprxuatwosa.supabase.co/functions/v1/kaimono";
+const LIST_RE=/^[A-Za-z0-9]{24}$/;
+let listId="",rev=-1,pending=0;
+async function call(action,data={}){
+  let r;
+  try{r=await fetch(API,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({action,list:listId,...data})})}
+  catch(e){const err=new Error("offline");err.code="offline";throw err}
+  let j={};try{j=await r.json()}catch(e){}
+  if(!r.ok){const err=new Error(j.error||("HTTP "+r.status));err.code=r.status===429?"rate_limited":r.status===404?"not_found":"failed";throw err}
+  return j;
+}
+const reRender=c=>c==="items"?render():renderMembers();
+async function put(id,v,c="items"){
+  store(c).set(id,v);reRender(c);pending++;
+  try{await call(c==="items"?"put_item":"put_member",c==="items"?{id,data:v}:{id,name:v.name,at:v.at});status("共有中 ・ 自動で更新されます")}
+  catch(e){status(e.code==="rate_limited"?e.message:e.code==="offline"?"つながっていません。電波のよいところで開き直してください":"保存できませんでした:"+e.message)}
+  finally{pending--;sync()}
+}
+async function del(id,c="items"){
+  store(c).delete(id);reRender(c);pending++;
+  try{await call(c==="items"?"del_item":"del_member",{id})}
+  catch(e){status(e.code==="offline"?"つながっていません。電波のよいところで開き直してください":"削除できませんでした:"+e.message)}
+  finally{pending--;sync()}
+}
+let syncing=false;
+async function sync(){
+  if(!listId||syncing||pending)return;
+  syncing=true;
+  try{
+    const j=await call("get",{rev});
+    if(!j.same&&!pending){
+      items=new Map((j.items||[]).filter(x=>x&&x.name).map(({id,...v})=>[id,v]));
+      members=new Map((j.members||[]).map(({id,...v})=>[id,v]));
+      render();renderMembers();
+    }
+    rev=j.rev;status("共有中 ・ 自動で更新されます");
+  }catch(e){
+    if(e.code==="not_found"){ls.set("sl-last","");showStart();status("このリストは見つかりません。リンクを確かめてください");$("startmsg").textContent="開いたリンクのリストは見つかりませんでした。新しく作るか、正しいリンクを送ってもらってください。"}
+    else status("つながっていません。少し待つと自動で再接続します");
+  }finally{syncing=false}
+}
+
+// ---- メンバー ----
+const mnames=()=>[...members.values()].sort((a,b)=>a.at-b.at).map(m=>m.name);
+let lastM=null;
+function renderMembers(){
+  const list=[...members].sort((a,b)=>a[1].at-b[1].at);
+  $("mlist").innerHTML=list.length?list.map(([id,m])=>`<span class="mchip"><span>${esc(m.name)}</span><button type="button" data-m="${esc(id)}" aria-label="${esc(m.name)}をメンバーから外す">×</button></span>`).join(""):`<p class="mnone">まだメンバーがいません。一緒に使う人の名前を追加してください。</p>`;
+  const names=mnames(),sig=names.join("\n");
+  if(sig!==lastM){
+    lastM=sig;
+    const cur=$("who").value||ls.get("sl-who")||"";
+    $("who").innerHTML=`<option value="">あなたは誰?</option>`+names.map(n=>`<option>${esc(n)}</option>`).join("");
+    $("who").value=names.includes(cur)?cur:"";
+  }
+  if($("bd").open)fillPick();
+}
+function addMember(name){
+  name=String(name||"").trim().slice(0,20);if(!name)return false;
+  if(mnames().includes(name)){toast(`「${name}」はもういます`,null);return true}
+  put(rid(),{name,at:Date.now()},"members");return true;
+}
+$("mf").addEventListener("submit",e=>{e.preventDefault();if(addMember($("mname").value)){if(!$("who").value)ls.set("sl-who",$("mname").value.trim());$("mname").value="";$("mname").focus()}});
+$("mlist").addEventListener("click",e=>{
+  const b=e.target.closest("[data-m]");if(!b)return;const m=members.get(b.dataset.m);if(!m)return;
+  const id=b.dataset.m;del(id,"members");toast(`「${m.name}」をメンバーから外しました`,()=>put(id,m,"members"));
+});
+$("who").addEventListener("change",()=>ls.set("sl-who",$("who").value));
+function toast(msg,fn){$("tmsg").textContent=msg;undoFn=fn;$("undo").hidden=!fn;$("toast").style.display="flex";clearTimeout(tt);tt=setTimeout(()=>$("toast").style.display="none",6000)}
+$("undo").addEventListener("click",()=>{undoFn&&undoFn();undoFn=null;$("toast").style.display="none"});
+
+$("f").addEventListener("submit",e=>{
+  e.preventDefault();
+  const name=$("name").value.trim();if(!name)return;
+  const who=$("who").value;ls.set("sl-cat",$("cat").value);
+  addItems([{name,sv:"",qty:$("qty").value.trim(),cat:$("cat").value,by:who,at:Date.now(),done:false,doneBy:"",dish:"",home:false,bring:""}]);
+  $("name").value="";$("qty").value="";$("name").focus();
+});
+$("list").addEventListener("click",e=>{
+  const a=e.target.closest("[data-a]");if(!a)return;
+  const id=a.closest("li").dataset.id,it=items.get(id);if(!it)return;
+  if(a.dataset.a==="t"){const done=!it.done;put(id,{...it,done,doneBy:done?$("who").value.trim():""})}
+  else if(a.dataset.a==="h")openBring(id);
+  else if(a.dataset.a==="e")openEdit(id);
+  else{const copy={...it};del(id);toast(`「${it.name}」を削除しました`,()=>put(id,copy))}
+});
+$("q").addEventListener("input",render);
+
+// ---- 家にあるもの:持っている人を選ぶ ----
+let pick=null; // {cur,home,done(name|null)}
+function fillPick(){
+  const names=mnames();
+  $("bm").innerHTML=names.map(n=>`<button type="button" data-n="${esc(n)}" class="${pick&&pick.home&&pick.cur===n?"on":""}">${esc(n)}</button>`).join("")+
+    `<button type="button" data-n="" class="none${pick&&pick.home&&!pick.cur?" on":""}">まだ決めない</button>`;
+}
+function openPick(title,cur,home,done){
+  pick={cur:cur||"",home,done};
+  $("bt").textContent=title;$("bbuy").hidden=!home;$("bnew").value="";
+  fillPick();
+  try{$("bd").showModal()}catch(e){$("bd").setAttribute("open","")}
+}
+const closeB=()=>{try{$("bd").close()}catch(e){$("bd").removeAttribute("open")}pick=null};
+$("bm").addEventListener("click",e=>{const b=e.target.closest("[data-n]");if(!b||!pick)return;pick.done(b.dataset.n);closeB()});
+$("bnewb").addEventListener("click",()=>{const n=$("bnew").value.trim();if(!n||!pick)return;addMember(n);pick.done(n);closeB()});
+$("bnew").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();$("bnewb").click()}});
+$("bbuy").addEventListener("click",()=>{if(pick)pick.done(null);closeB()});
+$("bcl").addEventListener("click",closeB);
+function openBring(id){
+  const it=items.get(id);if(!it)return;
+  openPick(`「${it.name}」は誰が持ってる?`,it.bring,!!it.home,n=>{
+    const cur=items.get(id);if(!cur)return;
+    put(id,n===null?{...cur,home:false,bring:"",done:false,doneBy:""}:{...cur,home:true,bring:n});
+  });
+}
+
+// ---- スウェーデン語 ----
+const svQ=new Set();let svT=null,svBusy=false;
+function queueSv(ids){if(!ids.length)return;ids.forEach(i=>svQ.add(i));clearTimeout(svT);svT=setTimeout(runSv,1200)}
+async function runSv(){
+  if(!sample||svBusy)return;
+  const list=[...svQ].map(id=>[id,items.get(id)]).filter(([,v])=>v&&!v.sv);svQ.clear();
+  if(!list.length)return;
+  const names=[...new Set(list.map(([,v])=>v.name))].slice(0,60);
+  svBusy=true;$("svfill").disabled=true;
+  try{
+    const r=(await call("translate",{names})).sv;
+    let n=0;
+    if(r&&typeof r==="object")for(const [id] of list){
+      const cur=items.get(id),t=cur&&r[cur.name];
+      if(cur&&!cur.sv&&typeof t==="string"&&t.trim()){put(id,{...cur,sv:t.trim().slice(0,60)});n++}
+    }
+    return n;
+  }catch(err){
+    if(err&&err.code==="rate_limited")toast("今日はもうスウェーデン語を付けられません",null);
+  }finally{svBusy=false;$("svfill").disabled=false}
+}
+$("svt").addEventListener("click",()=>{
+  showSv=!showSv;ls.set("sl-sv",showSv?"1":"0");
+  $("svt").setAttribute("aria-pressed",showSv);$("svt").textContent=showSv?"スウェーデン語を表示中":"スウェーデン語を表示しない";
+  $("svfill").hidden=!sample||!showSv;render();
+});
+$("svfill").addEventListener("click",async()=>{
+  const ids=[...items].filter(([,v])=>!v.sv).map(([id])=>id);
+  if(!ids.length){toast("すべての品物にスウェーデン語が付いています",null);return}
+  ids.forEach(i=>svQ.add(i));clearTimeout(svT);
+  toast(`${ids.length} 品を訳しています…`,null);
+  const n=await runSv();
+  if(n!==undefined)toast(n?`${n} 品にスウェーデン語を付けました`:"スウェーデン語を付けられませんでした。「編集」から手で入れられます",null);
+});
+$("svt").setAttribute("aria-pressed",showSv);$("svt").textContent=showSv?"スウェーデン語を表示中":"スウェーデン語を表示しない";
+
+// ---- 編集 ----
+let eId=null;
+$("ecat").innerHTML=CATS.map(([c])=>`<option>${esc(c)}</option>`).join("");
+function openEdit(id){
+  const it=items.get(id);if(!it)return;eId=id;
+  $("ename").value=it.name||"";$("eqty").value=it.qty||"";
+  $("ecat").value=CATS.some(c=>c[0]===it.cat)?it.cat:"その他";$("edish").value=it.dish||"";$("esv").value=it.sv||"";
+  try{$("ed").showModal()}catch(e){$("ed").setAttribute("open","")}
+  $("ename").focus();
+}
+const closeE=()=>{try{$("ed").close()}catch(e){$("ed").removeAttribute("open")}eId=null};
+$("ef").addEventListener("submit",e=>{
+  e.preventDefault();
+  const id=eId,cur=items.get(id),name=$("ename").value.trim();
+  if(!cur||!name){closeE();return}
+  const next={...cur,name,qty:$("eqty").value.trim(),cat:$("ecat").value,dish:$("edish").value.trim(),sv:$("esv").value.trim()};
+  if(["name","qty","cat","dish","sv"].some(k=>(cur[k]||"")!==(next[k]||""))){put(id,next);toast(`「${name}」を変更しました`,()=>put(id,cur))}
+  closeE();
+});
+$("ecl").addEventListener("click",closeE);
+
+// ---- 同じ材料をまとめる ----
+// 名前の表記ゆれを少し吸収:全角半角・大小文字・空白・カタカナ/ひらがな
+const key=n=>String(n||"").normalize("NFKC").toLowerCase().replace(/\s+/g,"").replace(/[\u30a1-\u30f6]/g,c=>String.fromCharCode(c.charCodeAt(0)-0x60));
+const num=t=>{const f=t.match(/^(\d+(?:\.\d+)?)\/(\d+(?:\.\d+)?)$/);return f?(+f[1])/(+f[2]):+t};
+const fmtN=v=>{const r=Math.round(v*100)/100;const fr={0.25:"1/4",0.5:"1/2",0.75:"3/4"};if(r<1&&fr[r])return fr[r];return String(r)};
+const parseQ=q=>{const m=String(q).normalize("NFKC").trim().match(/^([^\d]*?)\s*(\d+(?:\.\d+)?(?:\/\d+(?:\.\d+)?)?)\s*(.*)$/);return m?{pre:m[1],n:num(m[2]),suf:m[3].trim()}:null};
+function mergeQty(a,b){
+  const parts=String(a||"").split(" + ").filter(Boolean);
+  for(const add of String(b||"").split(" + ").filter(Boolean)){
+    const pb=parseQ(add);let done=false;
+    if(pb)for(let i=0;i<parts.length;i++){const pa=parseQ(parts[i]);
+      if(pa&&pa.pre===pb.pre&&pa.suf===pb.suf){parts[i]=pa.pre+fmtN(pa.n+pb.n)+pa.suf;done=true;break}}
+    if(!done&&!parts.includes(add))parts.push(add);
+  }
+  return parts.join(" + ");
+}
+const mergeDish=(a,b)=>[...new Set([...String(a||"").split("・"),...String(b||"").split("・")].filter(Boolean))].join("・");
+const combine=(base,x)=>({...base,sv:base.sv||x.sv||"",qty:mergeQty(base.qty,x.qty),dish:mergeDish(base.dish,x.dish),...(base.home?{bring:mergeDish(base.bring,x.bring)}:{})});
+
+// 追加:未購入の同じ材料があればそこにまとめる。元に戻すも可能
+function addItems(list){
+  const pend=new Map(); // key -> {id,prev,val}
+  for(const x of list){
+    const k=key(x.name)+(x.home?"|h":"");
+    if(pend.has(k)){const p=pend.get(k);p.val=combine(p.val,x);continue}
+    const ex=[...items].find(([,v])=>!v.done&&!!v.home===!!x.home&&key(v.name)===k);
+    if(ex)pend.set(k,{id:ex[0],prev:ex[1],val:combine(ex[1],x)});
+    else pend.set(k,{id:rid(),prev:null,val:x});
+  }
+  const ops=[...pend.values()];
+  ops.forEach(o=>put(o.id,o.val));
+  queueSv(ops.filter(o=>!o.val.sv).map(o=>o.id));
+  const merged=ops.filter(o=>o.prev);
+  const undo=()=>ops.forEach(o=>o.prev?put(o.id,o.prev):del(o.id));
+  if(merged.length)toast(merged.length===1&&ops.length===1?`「${merged[0].val.name}」は既にあるので数量をまとめました`:`${ops.length} 品を追加(うち ${merged.length} 品は既存の項目にまとめました)`,undo);
+  else if(ops.length>1)toast(`${ops.length} 品を追加しました`,undo);
+}
+$("merge").addEventListener("click",()=>{
+  const groups=new Map();
+  [...items].filter(([,v])=>!v.done).sort((a,b)=>a[1].at-b[1].at).forEach(e=>{const k=key(e[1].name)+(e[1].home?"|h":"");groups.has(k)?groups.get(k).push(e):groups.set(k,[e])});
+  const dup=[...groups.values()].filter(g=>g.length>1);
+  if(!dup.length){toast("まとめられる材料はありませんでした",null);return}
+  const backup=[];
+  dup.forEach(g=>{
+    const [id0,v0]=g[0];let val=v0;
+    g.forEach(e=>backup.push(e));
+    g.slice(1).forEach(([id,v])=>{val=combine(val,v);del(id)});
+    put(id0,val);
+  });
+  toast(`${dup.length} 種類の材料をまとめました`,()=>backup.forEach(([id,v])=>put(id,v)));
+});
+
+// ---- 料理から材料 ----
+$("srv").innerHTML=[1,2,3,4,5,6,8,10].map(n=>`<option value="${n}">${n}人前</option>`).join("");
+$("srv").value=ls.get("sl-srv")||"2";
+const sample=true;let sug=[],ac=null;
+const aimsg=t=>$("aimsg").textContent=t;
+$("ai").hidden=false;$("svfill").hidden=!showSv;
+$("af").addEventListener("submit",async e=>{
+  e.preventDefault();
+  const dish=$("dish").value.trim(),n=$("srv").value;if(!dish||!sample)return;
+  ls.set("sl-srv",n);
+  if(ac)ac.abort();ac=new AbortController();
+  $("go").disabled=true;$("sugw").hidden=true;aimsg(`「${dish}」${n}人前の材料を考えています…`);
+  try{
+    const r=await call("recipe",{dish,n:+n});
+    const arr=Array.isArray(r)?r:(r&&Array.isArray(r.items)?r.items:[]);
+    sug=arr.filter(x=>x&&typeof x.name==="string"&&x.name.trim()).slice(0,40).map(x=>({
+      name:String(x.name).trim().slice(0,60),sv:String(x.sv??"").trim().slice(0,60),qty:String(x.qty??"").trim().slice(0,12),
+      cat:CATS.some(c=>c[0]===x.cat)?x.cat:"その他",pantry:!!x.pantry}));
+    if(!sug.length){aimsg("材料を出せませんでした。料理名を変えて試してください。");return}
+    sug.forEach(x=>{x.home=x.pantry;x.bring=""});
+    $("sug").innerHTML=sug.map((x,i)=>`<li><label><input type="checkbox" data-i="${i}" checked><span class="tx"><span class="nm">${esc(x.name)}</span>${x.sv?` <span class="sv" lang="sv">${esc(x.sv)}</span>`:""}<span class="meta"> ${esc(x.cat)}</span></span></label>${x.qty?`<span class="qty">${esc(x.qty)}</span>`:""}<button type="button" class="sh${x.home?" on":""}" data-s="${i}">${esc(sugLabel(x))}</button></li>`).join("");
+    $("sugw").hidden=false;
+    aimsg(`「${dish}」${n}人前の材料の目安です。要らないものはチェックを外し、家にあるものは「家にある」を押して、持っている人を選んでください。`);
+    $("sugw").dataset.dish=dish;
+  }catch(err){
+    if(err&&err.name==="AbortError")return;
+    aimsg(err&&err.code==="rate_limited"?err.message:err&&err.code==="offline"?"つながっていません。もう一度試してください。":"材料を出せませんでした。もう一度試してください。");
+  }finally{$("go").disabled=false}
+});
+const sugLabel=x=>x.home?(x.bring?x.bring+"が持参":"家にある(未定)"):"家にある";
+$("sug").addEventListener("click",e=>{const b=e.target.closest("[data-s]");if(!b)return;const x=sug[+b.dataset.s];if(!x)return;
+  openPick(`「${x.name}」は誰が持ってる?`,x.bring,x.home,n=>{x.home=n!==null;x.bring=n||"";b.classList.toggle("on",x.home);b.textContent=sugLabel(x)});
+});
+$("addSel").addEventListener("click",()=>{
+  const dish=$("sugw").dataset.dish||"",who=$("who").value;
+  const picked=[...$("sug").querySelectorAll("input:checked")].map(c=>sug[+c.dataset.i]).filter(Boolean);
+  if(!picked.length){aimsg("追加する材料を選んでください。");return}
+  const now=Date.now();
+  addItems(picked.map((x,k)=>({name:x.name,sv:x.sv||"",qty:x.qty,cat:x.cat,by:who,at:now+k,done:false,doneBy:"",dish,home:!!x.home,bring:x.home?x.bring||"":""})));
+  $("sugw").hidden=true;$("dish").value="";
+  aimsg(`${picked.length} 品をリストに追加しました。`);
+});
+$("cancel").addEventListener("click",()=>{$("sugw").hidden=true;aimsg("料理名と人数を入れると、必要な材料の目安を出します。追加する前に選び直せます。")});
+$("hide").addEventListener("click",()=>{hideDone=!hideDone;ls.set("sl-hide",hideDone?"1":"0");$("hide").setAttribute("aria-pressed",hideDone);$("hide").textContent=hideDone?"済みを表示":"済みを隠す";render()});
+$("clear").addEventListener("click",()=>{
+  const done=[...items].filter(([,v])=>v.done);if(!done.length)return;
+  done.forEach(([id])=>del(id));
+  toast(`済みの ${done.length} 品を削除しました`,()=>done.forEach(([id,v])=>put(id,v)));
+});
+
+// ---- リストを開く ----
+function openList(id){
+  listId=id;rev=-1;items=new Map();members=new Map();render();renderMembers();
+  ls.set("sl-last",id);
+  if(location.hash!=="#"+id)history.replaceState(null,"","#"+id);
+  $("start").hidden=true;$("app").hidden=false;$("share").hidden=false;
+  status("読み込み中…");sync();
+}
+function showStart(){listId="";$("app").hidden=true;$("share").hidden=true;$("start").hidden=false;status("リストがまだありません")}
+$("newl").addEventListener("click",async()=>{
+  $("newl").disabled=true;$("startmsg").textContent="作っています…";
+  try{const j=await call("create");openList(j.list);}
+  catch(e){$("startmsg").textContent=e.code==="rate_limited"?e.message:"作れませんでした。もう一度試してください";}
+  finally{$("newl").disabled=false}
+});
+$("share").addEventListener("click",async()=>{
+  const url=location.origin+location.pathname+"#"+listId;
+  try{await navigator.clipboard.writeText(url);toast("招待リンクをコピーしました。LINEなどで送ってください",null)}
+  catch(e){toast(url,null)}
+});
+function route(){
+  const h=location.hash.slice(1);
+  if(LIST_RE.test(h)){if(h!==listId)openList(h);return}
+  const last=ls.get("sl-last");
+  if(last&&LIST_RE.test(last))openList(last);else showStart();
+}
+addEventListener("hashchange",route);
+setInterval(()=>{if(document.visibilityState==="visible")sync()},4000);
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")sync()});
+route();
+}
+</script>
+</body>
+</html>
