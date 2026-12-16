@@ -72,6 +72,9 @@ li.done .nm{text-decoration:line-through;text-decoration-thickness:2px;color:var
 dialog{border:0;border-radius:20px;padding:20px;background:var(--bg);color:var(--ink);width:min(420px,calc(100% - 32px));box-shadow:0 12px 40px #0006}
 dialog::backdrop{background:#0007}
 dialog h3:focus{outline:none}
+.dx{position:absolute;top:10px;right:10px;width:40px;height:40px;min-height:40px;padding:0;border-radius:50%;background:transparent;color:var(--mut);font-size:24px;line-height:1}
+.dx:hover{background:var(--card)}
+#mem .hint{margin-bottom:0}
 dialog h3{margin:0 0 4px;font-size:20px;overflow-wrap:anywhere}
 dialog p{margin:0 0 12px;color:var(--mut);font-size:14px}
 #bm,#mm{display:flex;flex-wrap:wrap;gap:8px}
@@ -235,11 +238,11 @@ li{grid-template-columns:40px minmax(0,1fr);grid-template-areas:"ck tx" "ck ctl"
 <div class="sugbar"><button class="ghost" id="mcl" type="button">あとで</button></div>
 </dialog>
 <dialog id="mem" aria-labelledby="memt">
+<button id="memcl" class="dx" type="button" aria-label="閉じる">×</button>
 <h3 id="memt" tabindex="-1" autofocus>メンバー</h3>
 <div id="mlist"></div>
 <form id="mf" autocomplete="off"><input id="mname" placeholder="名前を入力" maxlength="20" aria-label="メンバーの名前" required><button id="madd" type="submit">追加</button></form>
 <p class="hint">名前を押すと、その人を「自分」にできます。ここに登録した人から「家にある」の担当を選べます。</p>
-<div class="sugbar"><button class="ghost" id="memcl" type="button">閉じる</button></div>
 </dialog>
 <div id="toast" role="status"><span id="tmsg"></span><button id="undo" type="button">元に戻す</button></div>
 <script>
