@@ -71,6 +71,7 @@ li.done .nm{text-decoration:line-through;text-decoration-thickness:2px;color:var
 .sh.on{background:#2e7fb8;border-color:#2e7fb8;color:#fff}
 dialog{border:0;border-radius:20px;padding:20px;background:var(--bg);color:var(--ink);width:min(420px,calc(100% - 32px));box-shadow:0 12px 40px #0006}
 dialog::backdrop{background:#0007}
+dialog h3:focus{outline:none}
 dialog h3{margin:0 0 4px;font-size:20px;overflow-wrap:anywhere}
 dialog p{margin:0 0 12px;color:var(--mut);font-size:14px}
 #bm,#mm{display:flex;flex-wrap:wrap;gap:8px}
@@ -227,14 +228,14 @@ li{grid-template-columns:40px minmax(0,1fr);grid-template-areas:"ck tx" "ck ctl"
 <div class="sugbar"><button class="ghost" id="bbuy" type="button">買うものにする</button><button class="ghost" id="bcl" type="button">キャンセル</button></div>
 </dialog>
 <dialog id="md" aria-labelledby="mt">
-<h3 id="mt">あなたは誰ですか?</h3>
+<h3 id="mt" tabindex="-1" autofocus>あなたは誰ですか?</h3>
 <p>名前を選ぶと「自分が持ってくる」ものが分かるようになります。この端末に覚えておくので、次からは聞きません。</p>
 <div id="mm"></div>
 <div class="bnew"><input id="mnew" placeholder="ここにいなければ名前を入力" maxlength="20" aria-label="あなたの名前"><button id="mnewb" type="button">これが自分</button></div>
 <div class="sugbar"><button class="ghost" id="mcl" type="button">あとで</button></div>
 </dialog>
 <dialog id="mem" aria-labelledby="memt">
-<h3 id="memt">メンバー</h3>
+<h3 id="memt" tabindex="-1" autofocus>メンバー</h3>
 <div id="mlist"></div>
 <form id="mf" autocomplete="off"><input id="mname" placeholder="名前を入力" maxlength="20" aria-label="メンバーの名前" required><button id="madd" type="submit">追加</button></form>
 <p class="hint">名前を押すと、その人を「自分」にできます。ここに登録した人から「家にある」の担当を選べます。</p>
