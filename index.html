@@ -16,11 +16,11 @@
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Zen Maru Gothic","Hiragino Maru Gothic ProN",system-ui,sans-serif;overflow-x:clip}
 header{background:var(--redd);color:#fff;padding:28px 16px 84px}
 .w{max-width:848px;margin:0 auto;position:relative}
-h1{padding-right:116px}
+h1{padding-right:100px}
 .tr{position:absolute;top:0;right:0;display:flex;gap:10px}
-.rb{width:48px;height:48px;border-radius:50%;background:#fff;color:#8f2414;display:grid;place-items:center;padding:0;box-shadow:0 4px 12px #0003}
+.rb{width:40px;height:40px;min-height:0;border-radius:50%;background:#fff;color:#8f2414;display:grid;place-items:center;padding:0;box-shadow:0 4px 12px #0003}
 .rb[hidden]{display:none}
-h1{font-size:clamp(32px,7vw,48px);line-height:1.05;margin:0 0 8px;font-weight:900}
+h1{font-size:clamp(36px,7vw,56px);line-height:1.05;margin:0 0 8px;font-weight:900}
 .sub{margin:0;opacity:.92;font-size:15px}
 .hb{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
 #start{max-width:560px;margin:-60px auto 0;padding:0 16px 80px}
@@ -137,7 +137,7 @@ details[open]>summary{margin-bottom:10px}
 .empty button{margin-top:12px;background:#2e7fb8;color:#fff;padding:0 18px}
 .qn{display:none}
 @media(max-width:560px){
-header{padding:16px 16px 60px}h1{font-size:22px;margin:0;padding-right:100px;white-space:nowrap;line-height:44px}.rb{width:44px;height:44px}.tr{gap:8px}.sub{display:none}.hb{margin-top:8px}
+header{padding:16px 16px 60px}h1{font-size:min(28px,calc((100vw - 128px) / 10));margin:0;padding-right:84px;white-space:nowrap;line-height:36px}.rb{width:36px;height:36px}.rb svg{width:18px;height:18px}.tr{gap:8px}.sub{display:none}.hb{margin-top:8px}
 .lay{margin-top:-46px;gap:10px}
 #ai{padding:12px 14px}#ai{margin-top:10px}
 #f{grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:8px;padding:12px}.row2{display:contents}#add{grid-column:auto}
@@ -161,7 +161,7 @@ li{grid-template-columns:40px minmax(0,1fr);grid-template-areas:"ck tx" "ck ctl"
 </head>
 <body>
 <header><div class="w">
-<div class="tr"><button id="share" class="rb" type="button" hidden aria-label="招待リンクをコピー" title="招待リンクをコピー"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg></button><button id="membtn" class="rb" type="button" hidden aria-label="メンバー" title="メンバー"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.3c2.2.7 3.5 2.8 3.5 5.7"/></svg></button></div>
+<div class="tr"><button id="share" class="rb" type="button" hidden aria-label="招待リンクをコピー" title="招待リンクをコピー"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg></button><button id="membtn" class="rb" type="button" hidden aria-label="メンバー" title="メンバー"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.3c2.2.7 3.5 2.8 3.5 5.7"/></svg></button></div>
 <h1>みんなの買い物リスト</h1>
 <p class="sub">このリストのリンクを持っている人なら、誰でもサインインなしで追加・チェックできます。</p>
 <div class="hb"><span id="st">接続中…</span></div>
