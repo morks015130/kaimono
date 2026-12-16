@@ -368,7 +368,7 @@ let lastM=null;
 function renderMembers(){
   const list=[...members].sort((a,b)=>a[1].at-b[1].at);
   const my=me();
-  $("mlist").innerHTML=list.length?list.map(([id,m])=>`<span class="mchip${m.name===my?" mine":""}"><button type="button" class="mn" data-self="${esc(m.name)}" aria-label="${esc(m.name)}を自分にする">${esc(m.name)}${m.name===my?'<span class="me">自分</span>':""}</button><button type="button" class="mx" data-m="${esc(id)}" aria-label="${esc(m.name)}をメンバーから外す">×</button></span>`).join(""):`<p class="mnone">まだメンバーがいません。一緒に使う人の名前を追加してください。</p>`;
+  $("mlist").innerHTML=list.length?list.map(([id,m])=>`<span class="mchip${m.name===my?" mine":""}"><button type="button" class="mn" data-self="${esc(m.name)}" aria-label="${esc(m.name)}${m.name===my?"(自分)":"を自分にする"}" aria-pressed="${m.name===my}">${esc(m.name)}</button><button type="button" class="mx" data-m="${esc(id)}" aria-label="${esc(m.name)}をメンバーから外す">×</button></span>`).join(""):`<p class="mnone">まだメンバーがいません。一緒に使う人の名前を追加してください。</p>`;
   $("membtn").setAttribute("aria-label",`メンバー(${list.length}人)`);
   const names=mnames(),sig=names.join("\n");
   if(sig!==lastM){
