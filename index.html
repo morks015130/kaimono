@@ -46,10 +46,10 @@ button{min-height:44px;border:0;border-radius:12px;cursor:pointer;font-weight:70
 h2{font-size:15px;color:var(--mut);margin:22px 0 6px;font-weight:700;display:flex;gap:8px;align-items:center}
 h2 i{width:12px;height:12px;border-radius:4px;display:inline-block}
 ul{list-style:none;margin:0;padding:0}
-li{display:grid;grid-template-columns:44px minmax(0,1fr) auto 44px;grid-template-areas:"ck tx ctl del";align-items:center;gap:4px 12px;border-bottom:1px dashed var(--line);padding:6px 0}
+li{display:grid;grid-template-columns:44px minmax(0,1fr) auto;grid-template-areas:"ck tx ctl";align-items:center;gap:4px 12px;border-bottom:1px dashed var(--line);padding:6px 0}
 li>.ck{grid-area:ck}li>.tx{grid-area:tx}li>.ctl{grid-area:ctl;display:flex;gap:8px;align-items:center}li>.del{grid-area:del}
 #sug li{display:flex}
-@media(max-width:560px){li{grid-template-areas:"ck tx del" ". ctl ."; grid-template-columns:44px minmax(0,1fr) 44px}li>.ctl{justify-self:start}}
+@media(max-width:560px){li{grid-template-areas:"ck tx" ". ctl"; grid-template-columns:44px minmax(0,1fr)}li>.ctl{justify-self:start}}
 .ck{flex:none;width:44px;height:44px;border-radius:50%;background:transparent;border:3px solid var(--line);display:grid;place-items:center;padding:0}
 li.done .ck{background:var(--yel);border-color:var(--yel)}
 li.done .ck::after{content:"";width:14px;height:8px;border:solid #221a17;border-width:0 0 3px 3px;transform:rotate(-45deg) translate(1px,-2px)}
@@ -64,6 +64,7 @@ li.done .nm{text-decoration:line-through;text-decoration-thickness:2px;color:var
 .ef label{display:grid;gap:4px;font-size:14px;color:var(--mut);font-weight:700}
 .ef .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
 #esave{background:var(--red);color:#fff;padding:0 22px}
+#edel{margin-inline-start:auto;color:var(--red);border-color:light-dark(#f3c9c1,#5a2a22)}
 .home{flex:none;min-height:36px;border-radius:99px;padding:0 12px;font-size:12px;background:transparent;border:2px solid var(--line);color:var(--mut);max-width:13em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .home.on{background:#2e7fb8;border-color:#2e7fb8;color:#fff}
 .sh{flex:none;min-height:44px;border-radius:99px;padding:0 12px;font-size:13px;background:transparent;border:2px solid var(--line);color:var(--mut)}
@@ -138,10 +139,10 @@ header{padding:16px 16px 60px}h1{font-size:26px;margin:0}.sub{display:none}.hb{m
 .tools{display:flex;gap:8px;width:100%;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}.tools::-webkit-scrollbar{display:none}
 .ghost{flex:none;white-space:nowrap;min-height:38px;font-size:14px;padding:0 12px}
 h2{margin:16px 0 2px}
-li{grid-template-columns:40px minmax(0,1fr) 40px;grid-template-areas:"ck tx del" "ck ctl ctl";gap:4px 10px;padding:8px 0}
+li{grid-template-columns:40px minmax(0,1fr);grid-template-areas:"ck tx" "ck ctl";gap:4px 10px;padding:8px 0}
 .ck{width:40px;height:40px}.del{width:40px;min-height:40px}
 .nm{font-size:20px}.sv{font-size:14px}.meta{font-size:12px}
-#list li{grid-template-columns:40px minmax(0,1fr) auto 40px;grid-template-areas:"ck nm nm del" "ck sv ctl ctl" "ck meta meta meta";gap:2px 8px;align-items:center}
+#list li{grid-template-columns:40px minmax(0,1fr) auto;grid-template-areas:"ck nm nm" "ck sv ctl" "ck meta meta";gap:2px 8px;align-items:center}
 #list li>.tx{display:contents}#list .nm{grid-area:nm;cursor:pointer}#list .sv{grid-area:sv;cursor:pointer}#list .meta{grid-area:meta}
 #list li>.ck{grid-row:1/-1}#list li>.ctl{grid-area:ctl;justify-self:end;gap:6px}
 .home,.edit{min-height:32px;font-size:12px;padding:0 10px;border-width:1.5px}.qty{font-size:16px}
@@ -207,7 +208,7 @@ li{grid-template-columns:40px minmax(0,1fr) 40px;grid-template-areas:"ck tx del"
 <button type="button" role="tab" data-tab="all">全部<b id="nall"></b></button>
 </div>
 <div id="list"></div>
-<p class="note">「編集」で品名・数量・カテゴリを直せます。品名をタップすると購入済み(持参するものは用意済み)になります。もう一度タップで戻せます。「家にある」を押して持っている人を選ぶと、買わずにその人が家から持ってくるものとして別にまとめられます。</p>
+<p class="note">「編集」で品名・数量・カテゴリを直したり、品物を削除したりできます。品名をタップすると購入済み(持参するものは用意済み)になります。もう一度タップで戻せます。「家にある」を押して持っている人を選ぶと、買わずにその人が家から持ってくるものとして別にまとめられます。</p>
 </main>
 </div>
 <dialog id="ed" aria-labelledby="et">
@@ -217,7 +218,7 @@ li{grid-template-columns:40px minmax(0,1fr) 40px;grid-template-areas:"ck tx del"
 <div class="two"><label>数量<input id="eqty" maxlength="30" placeholder="例:2個"></label><label>カテゴリ<select id="ecat"></select></label></div>
 <label>スウェーデン語<input id="esv" maxlength="60" placeholder="例:mjölk" lang="sv"></label>
 <label>料理名のラベル(なくても可)<input id="edish" maxlength="40" placeholder="例:肉じゃが"></label>
-<div class="sugbar"><button id="esave" type="submit">保存</button><button class="ghost" id="ecl" type="button">キャンセル</button></div>
+<div class="sugbar"><button id="esave" type="submit">保存</button><button class="ghost" id="ecl" type="button">キャンセル</button><button class="ghost" id="edel" type="button">この品物を削除</button></div>
 </form>
 </dialog>
 <dialog id="bd" aria-labelledby="bt">
@@ -280,7 +281,7 @@ function render(){
 <div class="ctl">${i.qty?`<span class="qty">${esc(i.qty)}</span>`:""}
 <button class="home${i.home?" on":""}" data-a="h" aria-label="${esc(i.name)}を持ってくる人を${i.home?"変更":"決める"}">${i.home?(i.bring&&i.bring===m?"自分が持参":esc(i.bring?i.bring+"が持参":"持参:未定")):"家にある"}</button>
 <button class="edit" data-a="e" aria-label="${esc(i.name)}を編集">編集</button></div>
-<button class="del" data-a="d" aria-label="${esc(i.name)}を削除">×</button></li>`;
+</li>`;
   const buy=CATS.map(([c,col])=>{
     const g=vis.filter(i=>!i.home&&(order.includes(i.cat)?i.cat:"その他")===c).sort(srt);
     return g.length?`<h2><i style="background:${col}"></i>${esc(c)}(${g.length})</h2><ul>${g.map(row).join("")}</ul>`:"";
@@ -484,6 +485,7 @@ $("ef").addEventListener("submit",e=>{
   closeE();
 });
 $("ecl").addEventListener("click",closeE);
+$("edel").addEventListener("click",()=>{const id=eId,it=items.get(id);closeE();if(!it)return;const copy={...it};del(id);toast(`「${it.name}」を削除しました`,()=>put(id,copy))});
 
 // ---- 同じ材料をまとめる ----
 // 名前の表記ゆれを少し吸収:全角半角・大小文字・空白・カタカナ/ひらがな
