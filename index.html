@@ -109,6 +109,30 @@ h2.hm{color:#2e7fb8}
 @media(max-width:480px){.aif{grid-template-columns:minmax(0,1fr) 96px}#go{grid-column:1/-1}}
 .note{font-size:13px;color:var(--mut);margin-top:28px}
 @media(max-width:480px){.row2{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}#add{grid-column:1/-1}}
+summary{list-style:none;cursor:pointer;min-height:32px;display:flex;align-items:center}
+summary::-webkit-details-marker{display:none}
+#mem summary h3,#ai summary h3{margin:0;flex:1;display:flex;align-items:center;gap:10px;min-width:0}
+summary h3::after{content:"";flex:none;margin-left:auto;width:8px;height:8px;border:solid var(--mut);border-width:0 2px 2px 0;transform:rotate(45deg) translate(-2px,-2px)}
+details[open] summary h3::after{transform:rotate(-135deg) translate(-2px,-2px)}
+details[open]>summary{margin-bottom:10px}
+#msum{font-size:14px;font-weight:500;color:var(--mut);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+#memd[open] #msum{display:none}
+#mem summary h3{white-space:nowrap}
+.tools{display:contents}
+@media(max-width:560px){
+header{padding:16px 16px 60px}h1{font-size:26px;margin:0}.sub{display:none}.hb{margin-top:8px}#share{min-height:36px;font-size:14px}
+.lay{margin-top:-46px;gap:10px}
+#mem,#ai{padding:12px 14px}#ai{margin-top:10px}
+#f{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;padding:12px}.row2{display:contents}#add{grid-column:auto}
+.bar{margin:16px 0 4px}#q{flex:1 1 100%}
+.tools{display:flex;gap:8px;width:100%;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}.tools::-webkit-scrollbar{display:none}
+.ghost{flex:none;white-space:nowrap;min-height:38px;font-size:14px;padding:0 12px}
+h2{margin:16px 0 2px}
+li{grid-template-columns:40px minmax(0,1fr) 40px;grid-template-areas:"ck tx del" "ck ctl ctl";gap:4px 10px;padding:8px 0}
+.ck{width:40px;height:40px}.del{width:40px;min-height:40px}
+.tx{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:8px}.nm{flex:1 1 100%;font-size:17px}.sv{font-size:14px}.meta{font-size:12px}
+.home,.edit{min-height:36px}.qty{font-size:13px}
+}
 @media(prefers-reduced-motion:no-preference){li{transition:opacity .2s}}
 </style>
 </head>
@@ -125,12 +149,12 @@ h2.hm{color:#2e7fb8}
 <p id="startmsg" style="margin:12px 0 0"></p>
 </div></section>
 <div class="lay" id="app" hidden>
-<aside id="mem" aria-label="メンバー">
-<h3>メンバー</h3>
+<aside id="mem" aria-label="メンバー"><details id="memd">
+<summary><h3>メンバー<span id="msum"></span></h3></summary>
 <div id="mlist"></div>
 <form id="mf" autocomplete="off"><input id="mname" placeholder="名前を入力" maxlength="20" aria-label="メンバーの名前" required><button id="madd" type="submit">追加</button></form>
 <p class="hint">ここに登録した人から、「家にある」の担当を選べます。</p>
-</aside>
+</details></aside>
 <main>
 <form id="f" autocomplete="off">
 <input id="name" placeholder="買うものを入力(例:牛乳)" maxlength="60" required aria-label="品名">
@@ -141,8 +165,8 @@ h2.hm{color:#2e7fb8}
 <button id="add" type="submit">追加</button>
 </div>
 </form>
-<section id="ai" hidden>
-<h3>料理から材料を追加</h3>
+<section id="ai" hidden><details id="aid">
+<summary><h3>料理から材料を追加</h3></summary>
 <form id="af" class="aif" autocomplete="off">
 <input id="dish" placeholder="料理名(例:肉じゃが)" maxlength="40" required aria-label="料理名">
 <select id="srv" aria-label="何人前"></select>
@@ -153,14 +177,14 @@ h2.hm{color:#2e7fb8}
 <ul id="sug"></ul>
 <div class="sugbar"><button id="addSel" type="button">選んだ材料を追加</button><button class="ghost" id="cancel" type="button">やめる</button></div>
 </div>
-</section>
+</details></section>
 <div class="bar">
 <input id="q" type="search" placeholder="リスト内を検索" aria-label="検索">
-<button class="ghost" id="svt" type="button" aria-pressed="true">スウェーデン語を表示中</button>
+<div class="tools"><button class="ghost" id="svt" type="button" aria-pressed="true">スウェーデン語を表示中</button>
 <button class="ghost" id="svfill" type="button" hidden>スウェーデン語を付ける</button>
 <button class="ghost" id="hide" type="button" aria-pressed="false">済みを隠す</button>
 <button class="ghost" id="merge" type="button">同じ材料をまとめる</button>
-<button class="ghost" id="clear" type="button">済みを削除</button>
+<button class="ghost" id="clear" type="button">済みを削除</button></div>
 </div>
 <div class="count" id="count"></div>
 <div id="list"></div>
@@ -284,6 +308,7 @@ let lastM=null;
 function renderMembers(){
   const list=[...members].sort((a,b)=>a[1].at-b[1].at);
   $("mlist").innerHTML=list.length?list.map(([id,m])=>`<span class="mchip"><span>${esc(m.name)}</span><button type="button" data-m="${esc(id)}" aria-label="${esc(m.name)}をメンバーから外す">×</button></span>`).join(""):`<p class="mnone">まだメンバーがいません。一緒に使う人の名前を追加してください。</p>`;
+  $("msum").textContent=list.length?`${list.length}人 ・ `+list.map(([,m])=>m.name).join("・"):"まだいません(タップして追加)";
   const names=mnames(),sig=names.join("\n");
   if(sig!==lastM){
     lastM=sig;
@@ -465,6 +490,7 @@ $("srv").innerHTML=[1,2,3,4,5,6,8,10].map(n=>`<option value="${n}">${n}人前</o
 $("srv").value=ls.get("sl-srv")||"2";
 const sample=true;let sug=[],ac=null;
 const aimsg=t=>$("aimsg").textContent=t;
+$("memd").open=$("aid").open=matchMedia("(min-width:561px)").matches;
 $("ai").hidden=false;$("svfill").hidden=!showSv;
 $("af").addEventListener("submit",async e=>{
   e.preventDefault();
