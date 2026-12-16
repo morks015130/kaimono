@@ -14,13 +14,13 @@
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Zen Maru Gothic","Hiragino Maru Gothic ProN",system-ui,sans-serif;overflow-x:clip}
-header{background:var(--redd);color:#fff;padding:28px 16px 84px}
+header{background:var(--redd);color:#fff;padding:60px 16px 112px}
 .w{max-width:848px;margin:0 auto;position:relative}
-h1{padding-right:100px}
-.tr{position:absolute;top:0;right:0;display:flex;gap:10px}
+h1{padding:0 100px;text-align:center}
+.tr{position:absolute;top:-44px;right:0;display:flex;gap:10px}
 .rb{width:40px;height:40px;min-height:0;border-radius:50%;background:#fff;color:#8f2414;display:grid;place-items:center;padding:0;box-shadow:0 4px 12px #0003}
 .rb[hidden]{display:none}
-h1{font-size:clamp(36px,7vw,56px);line-height:1.05;margin:0 0 8px;font-weight:900}
+h1{font-size:clamp(36px,7vw,56px);line-height:1.05;margin:0;font-weight:900}
 .sub{margin:0;opacity:.92;font-size:15px}
 .hb:not(:has(:not([hidden]))){display:none}
 .hb{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
@@ -138,7 +138,7 @@ details[open]>summary{margin-bottom:10px}
 .empty button{margin-top:12px;background:#2e7fb8;color:#fff;padding:0 18px}
 .qn{display:none}
 @media(max-width:560px){
-header{padding:16px 16px 60px}h1{font-size:min(28px,calc((100vw - 128px) / 10));margin:0;padding-right:84px;white-space:nowrap;line-height:36px}.rb{width:36px;height:36px}.rb svg{width:18px;height:18px}.tr{gap:8px}.sub{display:none}.hb{margin-top:8px}
+header{padding:56px 16px 84px}h1{font-size:min(30px,calc((100vw - 48px) / 10));margin:0;padding:0;white-space:nowrap;line-height:1.2}.tr{top:-44px}.rb{width:36px;height:36px}.rb svg{width:18px;height:18px}.tr{gap:8px}.sub{display:none}.hb{margin-top:8px}
 .lay{margin-top:-46px;gap:10px}
 #ai{padding:12px 14px}#ai{margin-top:10px}
 #f{grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:8px;padding:12px}.row2{display:contents}#add{grid-column:auto}
