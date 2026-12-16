@@ -47,13 +47,13 @@ button{min-height:44px;border:0;border-radius:12px;cursor:pointer;font-weight:70
 h2{font-size:15px;color:var(--mut);margin:22px 0 6px;font-weight:700;display:flex;gap:8px;align-items:center}
 h2 i{width:12px;height:12px;border-radius:4px;display:inline-block}
 ul{list-style:none;margin:0;padding:0}
-li{display:grid;grid-template-columns:44px minmax(0,1fr) auto;grid-template-areas:"ck tx ctl";align-items:center;gap:4px 12px;border-bottom:1px dashed var(--line);padding:6px 0}
+li{display:grid;grid-template-columns:34px minmax(0,1fr) auto;grid-template-areas:"ck tx ctl";align-items:center;gap:4px 12px;border-bottom:1px dashed var(--line);padding:6px 0}
 li>.ck{grid-area:ck}li>.tx{grid-area:tx}li>.ctl{grid-area:ctl;display:flex;gap:8px;align-items:center}li>.del{grid-area:del}
 #sug li{display:flex}
 @media(max-width:560px){li{grid-template-areas:"ck tx" ". ctl"; grid-template-columns:44px minmax(0,1fr)}li>.ctl{justify-self:start}}
-.ck{flex:none;width:44px;height:44px;border-radius:50%;background:transparent;border:3px solid var(--line);display:grid;place-items:center;padding:0}
+.ck{flex:none;width:30px;height:30px;min-height:0;aspect-ratio:1;align-self:center;justify-self:center;border-radius:50%;background:transparent;border:2.5px solid var(--line);display:grid;place-items:center;padding:0}
 li.done .ck{background:var(--yel);border-color:var(--yel)}
-li.done .ck::after{content:"";width:14px;height:8px;border:solid #221a17;border-width:0 0 3px 3px;transform:rotate(-45deg) translate(1px,-2px)}
+li.done .ck::after{content:"";width:11px;height:6px;border:solid #221a17;border-width:0 0 2.5px 2.5px;transform:rotate(-45deg) translate(1px,-1px)}
 .tx{flex:1;cursor:pointer}
 .nm{font-size:20px;font-weight:700;overflow-wrap:anywhere}
 li.done .nm{text-decoration:line-through;text-decoration-thickness:2px;color:var(--mut)}
@@ -147,10 +147,10 @@ header{padding:56px 16px 84px}h1{font-size:min(30px,calc((100vw - 48px) / 10));m
 .tools{display:flex;gap:6px;width:100%;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}.tools::-webkit-scrollbar{display:none}
 .tools .ghost{flex:none}
 h2{margin:16px 0 2px}
-li{grid-template-columns:40px minmax(0,1fr);grid-template-areas:"ck tx" "ck ctl";gap:4px 10px;padding:8px 0}
-.ck{width:40px;height:40px}.del{width:40px;min-height:40px}
+li{grid-template-columns:32px minmax(0,1fr);grid-template-areas:"ck tx" "ck ctl";gap:4px 10px;padding:8px 0}
+.ck{width:28px;height:28px}.del{width:40px;min-height:40px}
 .nm{font-size:20px}.sv{font-size:14px}.meta{font-size:12px}
-#list li{grid-template-columns:40px minmax(0,1fr) auto;grid-template-areas:"ck nm nm" "ck sv ctl" "ck meta meta";gap:2px 8px;align-items:center}
+#list li{grid-template-columns:32px minmax(0,1fr) auto;grid-template-areas:"ck nm nm" "ck sv ctl" "ck meta meta";gap:2px 8px;align-items:center}
 #list li>.tx{display:contents}#list .nm{grid-area:nm;cursor:pointer}#list .sv{grid-area:sv;cursor:pointer}#list .meta{grid-area:meta}
 #list li>.ck{grid-row:1/-1}#list li>.ctl{grid-area:ctl;justify-self:end;gap:6px}
 .home,.edit{min-height:32px;font-size:12px;padding:0 10px;border-width:1.5px}.qty{font-size:16px}
