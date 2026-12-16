@@ -119,6 +119,7 @@ details[open]>summary{margin-bottom:10px}
 #memd[open] #msum{display:none}
 #mem summary h3{white-space:nowrap}
 .tools{display:contents}
+.qn{display:none}
 @media(max-width:560px){
 header{padding:16px 16px 60px}h1{font-size:26px;margin:0}.sub{display:none}.hb{margin-top:8px}#share{min-height:36px;font-size:14px}
 .lay{margin-top:-46px;gap:10px}
@@ -132,6 +133,8 @@ li{grid-template-columns:40px minmax(0,1fr) 40px;grid-template-areas:"ck tx del"
 .ck{width:40px;height:40px}.del{width:40px;min-height:40px}
 .tx{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:8px}.nm{flex:1 1 100%;font-size:17px}.sv{font-size:14px}.meta{font-size:12px}
 .home,.edit{min-height:36px}.qty{font-size:13px}
+.ctl .qty{display:none}.qn{display:inline-block;vertical-align:2px;margin-inline-start:8px;line-height:1.5}
+.meta .tm,.meta .tm+.sep,.meta .sep:has(+.tm){display:none}.meta:not(:has(>:not(.tm,.sep))){display:none}
 }
 @media(prefers-reduced-motion:no-preference){li{transition:opacity .2s}}
 </style>
@@ -241,7 +244,7 @@ function render(){
   const srt=(a,b)=>(a.done-b.done)||(a.at-b.at);
   const row=i=>`<li class="${i.done?"done":""}" data-id="${esc(i.id)}">
 <button class="ck" data-a="t" aria-label="${esc(i.name)}を${i.done?"未完了に戻す":(i.home?"用意済み":"購入済み")+"にする"}"></button>
-<div class="tx" data-a="t"><div class="nm">${esc(i.name)}${i.dish?`<span class="dish">${esc(i.dish)}</span>`:""}</div>${showSv&&i.sv?`<div class="sv" lang="sv">${esc(i.sv)}</div>`:""}<div class="meta">${i.by?esc(i.by)+" ・ ":""}${esc(fmtT(i.at))}${i.done&&i.doneBy?" ・ "+esc(i.doneBy)+(i.home?"が用意済み":"が購入"):""}</div></div>
+<div class="tx" data-a="t"><div class="nm">${esc(i.name)}${i.qty?`<span class="qty qn">${esc(i.qty)}</span>`:""}${i.dish?`<span class="dish">${esc(i.dish)}</span>`:""}</div>${showSv&&i.sv?`<div class="sv" lang="sv">${esc(i.sv)}</div>`:""}<div class="meta">${[i.by?`<span>${esc(i.by)}</span>`:"",`<span class="tm">${esc(fmtT(i.at))}</span>`,i.done&&i.doneBy?`<span>${esc(i.doneBy)}${i.home?"が用意済み":"が購入"}</span>`:""].filter(Boolean).join('<span class="sep"> ・ </span>')}</div></div>
 <div class="ctl">${i.qty?`<span class="qty">${esc(i.qty)}</span>`:""}
 <button class="home${i.home?" on":""}" data-a="h" aria-label="${esc(i.name)}を持ってくる人を${i.home?"変更":"決める"}">${i.home?esc(i.bring?i.bring+"が持参":"持参:未定"):"家にある"}</button>
 <button class="edit" data-a="e" aria-label="${esc(i.name)}を編集">編集</button></div>
