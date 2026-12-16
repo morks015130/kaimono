@@ -36,7 +36,7 @@ input,select,button{font:inherit;font-size:16px;color:inherit}
 input,select{min-height:48px;border:2px solid var(--line);border-radius:12px;padding:0 12px;background:var(--bg);width:100%}
 input:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
 #name{grid-column:1/-1;font-size:18px}
-.row2{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:10px}
+.row2{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px}
 button{min-height:44px;border:0;border-radius:12px;cursor:pointer;font-weight:700}
 #add{background:var(--red);color:#fff;padding:0 22px}
 .bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:22px 0 6px}
@@ -72,12 +72,12 @@ dialog{border:0;border-radius:20px;padding:20px;background:var(--bg);color:var(-
 dialog::backdrop{background:#0007}
 dialog h3{margin:0 0 4px;font-size:20px;overflow-wrap:anywhere}
 dialog p{margin:0 0 12px;color:var(--mut);font-size:14px}
-#bm{display:flex;flex-wrap:wrap;gap:8px}
-#bm button{min-height:48px;padding:0 18px;border-radius:99px;background:var(--card);border:2px solid var(--line);font-weight:700;max-width:100%;overflow-wrap:anywhere}
-#bm button.on{background:#2e7fb8;border-color:#2e7fb8;color:#fff}
+#bm,#mm{display:flex;flex-wrap:wrap;gap:8px}
+#bm button,#mm button{min-height:48px;padding:0 18px;border-radius:99px;background:var(--card);border:2px solid var(--line);font-weight:700;max-width:100%;overflow-wrap:anywhere}
+#bm button.on,#mm button.on{background:#2e7fb8;border-color:#2e7fb8;color:#fff}
 #bm .none{font-weight:500;color:var(--mut)}
 .bnew{display:flex;gap:8px;margin-top:12px}
-#bnewb,#madd{flex:none;background:#2e7fb8;color:#fff;padding:0 16px}
+#bnewb,#madd,#mnewb{flex:none;background:#2e7fb8;color:#fff;padding:0 16px}
 #mem{background:light-dark(#e8f1f8,#16232d);border:2px solid light-dark(#cfe0ee,#24384a);border-radius:20px;padding:16px;box-shadow:0 8px 24px #0002}
 #mem .hint{font-size:13px;color:var(--mut);margin:12px 0 0}
 #mem h3{margin:0 0 10px;font-size:17px}
@@ -119,12 +119,21 @@ details[open]>summary{margin-bottom:10px}
 #memd[open] #msum{display:none}
 #mem summary h3{white-space:nowrap}
 .tools{display:contents}
+#mebtn{background:#0003;color:#fff;border:2px solid #fff8;padding:0 14px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.me{display:inline-block;font-size:12px;background:#2e7fb8;color:#fff;border-radius:6px;padding:0 6px;margin-inline-start:6px;vertical-align:2px}
+.mchip .me{background:#fff;color:#2e7fb8}
+.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:4px;margin:14px 0 6px;position:sticky;top:8px;z-index:5;box-shadow:0 4px 12px #0001}
+.tabs button{min-height:46px;background:transparent;color:var(--mut);border-radius:10px;padding:2px 6px;font-size:15px;line-height:1.25}
+.tabs button[aria-selected=true]{background:var(--red);color:#fff}
+.nw{display:inline-block}.tabs b{margin-inline-start:6px;font-size:13px;opacity:.85}
+.empty button{margin-top:12px;background:#2e7fb8;color:#fff;padding:0 18px}
 .qn{display:none}
 @media(max-width:560px){
 header{padding:16px 16px 60px}h1{font-size:26px;margin:0}.sub{display:none}.hb{margin-top:8px}#share{min-height:36px;font-size:14px}
 .lay{margin-top:-46px;gap:10px}
 #mem,#ai{padding:12px 14px}#ai{margin-top:10px}
-#f{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;padding:12px}.row2{display:contents}#add{grid-column:auto}
+#f{grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:8px;padding:12px}.row2{display:contents}#add{grid-column:auto}
+.tabs{top:4px;margin-top:12px}.tabs button{font-size:14px;padding:2px 4px}.tabs b{display:block;margin:0;font-size:12px}
 .bar{margin:16px 0 4px}#q{flex:1 1 100%}
 .tools{display:flex;gap:8px;width:100%;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}.tools::-webkit-scrollbar{display:none}
 .ghost{flex:none;white-space:nowrap;min-height:38px;font-size:14px;padding:0 12px}
@@ -143,7 +152,7 @@ li{grid-template-columns:40px minmax(0,1fr) 40px;grid-template-areas:"ck tx del"
 <header><div class="w">
 <h1>みんなの買い物リスト</h1>
 <p class="sub">このリストのリンクを持っている人なら、誰でもサインインなしで追加・チェックできます。</p>
-<div class="hb"><span id="st">接続中…</span><button id="share" type="button" hidden>招待リンクをコピー</button></div>
+<div class="hb"><span id="st">接続中…</span><button id="mebtn" type="button" hidden></button><button id="share" type="button" hidden>招待リンクをコピー</button></div>
 </div></header>
 <section id="start" hidden><div>
 <h2>リストを作りましょう</h2>
@@ -164,7 +173,7 @@ li{grid-template-columns:40px minmax(0,1fr) 40px;grid-template-areas:"ck tx del"
 <input id="qty" placeholder="数量" maxlength="12" aria-label="数量">
 <div class="row2">
 <select id="cat" aria-label="カテゴリ"></select>
-<select id="who" aria-label="あなたは誰?"></select>
+<select id="who" aria-label="あなたは誰?" hidden></select>
 <button id="add" type="submit">追加</button>
 </div>
 </form>
@@ -189,7 +198,11 @@ li{grid-template-columns:40px minmax(0,1fr) 40px;grid-template-areas:"ck tx del"
 <button class="ghost" id="merge" type="button">同じ材料をまとめる</button>
 <button class="ghost" id="clear" type="button">済みを削除</button></div>
 </div>
-<div class="count" id="count"></div>
+<div class="tabs" role="tablist" aria-label="表示する品物">
+<button type="button" role="tab" data-tab="buy">買うもの<b id="nbuy"></b></button>
+<button type="button" role="tab" data-tab="mine"><span class="nw">自分が</span><span class="nw">持ってくる</span><b id="nmine"></b></button>
+<button type="button" role="tab" data-tab="all">全部<b id="nall"></b></button>
+</div>
 <div id="list"></div>
 <p class="note">「編集」で品名・数量・カテゴリを直せます。品名をタップすると購入済み(持参するものは用意済み)になります。もう一度タップで戻せます。「家にある」を押して持っている人を選ぶと、買わずにその人が家から持ってくるものとして別にまとめられます。</p>
 </main>
@@ -211,6 +224,13 @@ li{grid-template-columns:40px minmax(0,1fr) 40px;grid-template-areas:"ck tx del"
 <div class="bnew"><input id="bnew" placeholder="メンバーを追加して選ぶ" maxlength="20" aria-label="新しいメンバーの名前"><button id="bnewb" type="button">追加</button></div>
 <div class="sugbar"><button class="ghost" id="bbuy" type="button">買うものにする</button><button class="ghost" id="bcl" type="button">キャンセル</button></div>
 </dialog>
+<dialog id="md" aria-labelledby="mt">
+<h3 id="mt">あなたは誰ですか?</h3>
+<p>名前を選ぶと「自分が持ってくる」ものが分かるようになります。この端末に覚えておくので、次からは聞きません。</p>
+<div id="mm"></div>
+<div class="bnew"><input id="mnew" placeholder="ここにいなければ名前を入力" maxlength="20" aria-label="あなたの名前"><button id="mnewb" type="button">これが自分</button></div>
+<div class="sugbar"><button class="ghost" id="mcl" type="button">あとで</button></div>
+</dialog>
 <div id="toast" role="status"><span id="tmsg"></span><button id="undo" type="button">元に戻す</button></div>
 <script>
 {
@@ -221,6 +241,7 @@ const ls={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k
 $("cat").innerHTML=CATS.map(([c])=>`<option>${c}</option>`).join("");
 $("cat").value=ls.get("sl-cat")||CATS[0][0];
 let showSv=ls.get("sl-sv")!=="0";
+let tab=["buy","mine","all"].includes(ls.get("sl-tab"))?ls.get("sl-tab"):"buy";
 let items=new Map(),hideDone=ls.get("sl-hide")==="1",undoFn=null,tt;
 $("hide").setAttribute("aria-pressed",hideDone);$("hide").textContent=hideDone?"済みを表示":"済みを隠す";
 
@@ -237,16 +258,24 @@ function render(){
   const q=$("q").value.trim().toLowerCase();
   const all=[...items].map(([id,v])=>({id,...v}));
   const buyL=all.filter(i=>!i.done&&!i.home).length,homeL=all.filter(i=>!i.done&&i.home).length;
-  $("count").textContent=all.length?`買うもの 残り ${buyL} 品 ・ 家から持参 残り ${homeL} 品`:"";
+  const m=me();
+  $("nbuy").textContent=buyL;$("nall").textContent=all.filter(i=>!i.done).length;
+  $("nmine").textContent=m?all.filter(i=>!i.done&&i.home&&i.bring===m).length:"";
+  document.querySelectorAll(".tabs [data-tab]").forEach(b=>b.setAttribute("aria-selected",b.dataset.tab===tab));
   let vis=all.filter(i=>(!hideDone||!i.done)&&(!q||(String(i.name)+" "+String(i.sv||"")).toLowerCase().includes(q)));
-  if(!vis.length){$("list").innerHTML=`<p class="empty">${all.length?"該当する品物はありません":"まだ何もありません。上から追加してください。"}</p>`;return}
+  if(tab==="buy")vis=vis.filter(i=>!i.home);
+  if(tab==="mine"){
+    if(!m){$("list").innerHTML=`<p class="empty">自分の名前を選ぶと、ここに自分が持ってくるものが出ます。<br><button type="button" data-me>名前を選ぶ</button></p>`;return}
+    vis=vis.filter(i=>i.home&&(i.bring===m||!i.bring));
+  }
+  if(!vis.length){$("list").innerHTML=`<p class="empty">${!all.length?"まだ何もありません。上から追加してください。":q?"該当する品物はありません":tab==="buy"?"買うものはありません":tab==="mine"?"自分が持ってくるものはまだありません。<br>品物の「家にある」から自分を選ぶと、ここに出ます。":"該当する品物はありません"}</p>`;return}
   const order=CATS.map(c=>c[0]);
   const srt=(a,b)=>(a.done-b.done)||(a.at-b.at);
   const row=i=>`<li class="${i.done?"done":""}" data-id="${esc(i.id)}">
 <button class="ck" data-a="t" aria-label="${esc(i.name)}を${i.done?"未完了に戻す":(i.home?"用意済み":"購入済み")+"にする"}"></button>
 <div class="tx" data-a="t"><div class="nm">${esc(i.name)}${i.qty?`<span class="qty qn">${esc(i.qty)}</span>`:""}${i.dish?`<span class="dish">${esc(i.dish)}</span>`:""}</div>${showSv&&i.sv?`<div class="sv" lang="sv">${esc(i.sv)}</div>`:""}<div class="meta">${[i.by?`<span>${esc(i.by)}</span>`:"",`<span class="tm">${esc(fmtT(i.at))}</span>`,i.done&&i.doneBy?`<span>${esc(i.doneBy)}${i.home?"が用意済み":"が購入"}</span>`:""].filter(Boolean).join('<span class="sep"> ・ </span>')}</div></div>
 <div class="ctl">${i.qty?`<span class="qty">${esc(i.qty)}</span>`:""}
-<button class="home${i.home?" on":""}" data-a="h" aria-label="${esc(i.name)}を持ってくる人を${i.home?"変更":"決める"}">${i.home?esc(i.bring?i.bring+"が持参":"持参:未定"):"家にある"}</button>
+<button class="home${i.home?" on":""}" data-a="h" aria-label="${esc(i.name)}を持ってくる人を${i.home?"変更":"決める"}">${i.home?(i.bring&&i.bring===m?"自分が持参":esc(i.bring?i.bring+"が持参":"持参:未定")):"家にある"}</button>
 <button class="edit" data-a="e" aria-label="${esc(i.name)}を編集">編集</button></div>
 <button class="del" data-a="d" aria-label="${esc(i.name)}を削除">×</button></li>`;
   const buy=CATS.map(([c,col])=>{
@@ -255,17 +284,17 @@ function render(){
   }).join("");
   const hv=vis.filter(i=>i.home);
   const people=[...new Set(hv.map(i=>i.bring||""))].sort((a,b)=>{const o=mnames(),ia=a===""?1e9:(o.indexOf(a)+1||1e8),ib=b===""?1e9:(o.indexOf(b)+1||1e8);return ia-ib||a.localeCompare(b,"ja")});
-  const home=hv.length?`<h2 class="hm" style="font-size:18px;margin-top:32px">家から持ってくるもの</h2>`+people.map(p=>{
+  const home=hv.length?(tab==="all"?`<h2 class="hm" style="font-size:18px;margin-top:32px">家から持ってくるもの</h2>`:"")+people.map(p=>{
     const g=hv.filter(i=>(i.bring||"")===p).sort(srt);
-    return `<h2 class="hm"><i style="background:#2e7fb8"></i>${esc(p||"担当未定")} ・ 残り ${g.filter(i=>!i.done).length} / ${g.length}品</h2><ul>${g.map(row).join("")}</ul>`;
+    return `<h2 class="hm"><i style="background:#2e7fb8"></i>${p&&p===m?esc(p)+'<span class="me">自分</span>':esc(p||(tab==="mine"?"まだ担当がいないもの":"担当未定"))} ・ 残り ${g.filter(i=>!i.done).length} / ${g.length}品</h2><ul>${g.map(row).join("")}</ul>`;
   }).join(""):"";
-  $("list").innerHTML=(buy?`<h2 style="font-size:18px;margin-top:8px">買うもの</h2>`+buy:"")+home;
+  $("list").innerHTML=(buy&&tab==="all"?`<h2 style="font-size:18px;margin-top:8px">買うもの</h2>`:"")+buy+home;
 }
 
 // ---- サーバー(Supabase Edge Function) ----
 const API="https://ndpcwycgpsprxuatwosa.supabase.co/functions/v1/kaimono";
 const LIST_RE=/^[A-Za-z0-9]{24}$/;
-let listId="",rev=-1,pending=0;
+let listId="",rev=-1,pending=0,asked=false;
 async function call(action,data={}){
   let r;
   try{r=await fetch(API,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({action,list:listId,...data})})}
@@ -297,6 +326,7 @@ async function sync(){
       items=new Map((j.items||[]).filter(x=>x&&x.name).map(({id,...v})=>[id,v]));
       members=new Map((j.members||[]).map(({id,...v})=>[id,v]));
       render();renderMembers();
+      if(!asked&&!me()&&!$("bd").open&&!$("ed").open){asked=true;openMe()}
     }
     rev=j.rev;status("共有中 ・ 自動で更新されます");
   }catch(e){
@@ -307,18 +337,35 @@ async function sync(){
 
 // ---- メンバー ----
 const mnames=()=>[...members.values()].sort((a,b)=>a.at-b.at).map(m=>m.name);
+const me=()=>{const n=ls.get("sl-me-"+listId)??ls.get("sl-who")??"";return mnames().includes(n)?n:""};
+function setMe(n){ls.set("sl-me-"+listId,n);ls.set("sl-who",n);lastM=null;renderMembers();render()}
+function fillMe(){
+  const names=mnames(),m=me();
+  $("mm").innerHTML=names.length?names.map(n=>`<button type="button" data-n="${esc(n)}" class="${n===m?"on":""}">${esc(n)}</button>`).join(""):`<p class="mnone">まだメンバーがいません。下に名前を入れてください。</p>`;
+}
+function openMe(){fillMe();$("mnew").value="";try{$("md").showModal()}catch(e){$("md").setAttribute("open","")}}
+const closeMe=()=>{try{$("md").close()}catch(e){$("md").removeAttribute("open")}};
+$("mm").addEventListener("click",e=>{const b=e.target.closest("[data-n]");if(!b)return;setMe(b.dataset.n);closeMe();toast(`「${b.dataset.n}」として使います`,null)});
+$("mnewb").addEventListener("click",()=>{const n=$("mnew").value.trim().slice(0,20);if(!n)return;addMember(n);setMe(n);closeMe();toast(`「${n}」として使います`,null)});
+$("mnew").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();$("mnewb").click()}});
+$("mcl").addEventListener("click",closeMe);
+$("mebtn").addEventListener("click",openMe);
+$("list").addEventListener("click",e=>{if(e.target.closest("[data-me]"))openMe()});
+document.querySelector(".tabs").addEventListener("click",e=>{const b=e.target.closest("[data-tab]");if(!b)return;tab=b.dataset.tab;ls.set("sl-tab",tab);render();const t=document.querySelector(".tabs");if(t.getBoundingClientRect().top<30)scrollTo({top:$("list").getBoundingClientRect().top+scrollY-t.offsetHeight-20})});
 let lastM=null;
 function renderMembers(){
   const list=[...members].sort((a,b)=>a[1].at-b[1].at);
-  $("mlist").innerHTML=list.length?list.map(([id,m])=>`<span class="mchip"><span>${esc(m.name)}</span><button type="button" data-m="${esc(id)}" aria-label="${esc(m.name)}をメンバーから外す">×</button></span>`).join(""):`<p class="mnone">まだメンバーがいません。一緒に使う人の名前を追加してください。</p>`;
+  const my=me();
+  $("mebtn").textContent=my?`あなた:${my}`:"自分の名前を選ぶ";
+  $("mlist").innerHTML=list.length?list.map(([id,m])=>`<span class="mchip"><span>${esc(m.name)}${m.name===my?'<span class="me">自分</span>':""}</span><button type="button" data-m="${esc(id)}" aria-label="${esc(m.name)}をメンバーから外す">×</button></span>`).join(""):`<p class="mnone">まだメンバーがいません。一緒に使う人の名前を追加してください。</p>`;
   $("msum").textContent=list.length?`${list.length}人 ・ `+list.map(([,m])=>m.name).join("・"):"まだいません(タップして追加)";
   const names=mnames(),sig=names.join("\n");
   if(sig!==lastM){
     lastM=sig;
-    const cur=$("who").value||ls.get("sl-who")||"";
     $("who").innerHTML=`<option value="">あなたは誰?</option>`+names.map(n=>`<option>${esc(n)}</option>`).join("");
-    $("who").value=names.includes(cur)?cur:"";
   }
+  $("who").value=my;
+  if($("md").open)fillMe();
   if($("bd").open)fillPick();
 }
 function addMember(name){
@@ -326,12 +373,11 @@ function addMember(name){
   if(mnames().includes(name)){toast(`「${name}」はもういます`,null);return true}
   put(rid(),{name,at:Date.now()},"members");return true;
 }
-$("mf").addEventListener("submit",e=>{e.preventDefault();if(addMember($("mname").value)){if(!$("who").value)ls.set("sl-who",$("mname").value.trim());$("mname").value="";$("mname").focus()}});
+$("mf").addEventListener("submit",e=>{e.preventDefault();if(addMember($("mname").value)){$("mname").value="";$("mname").focus()}});
 $("mlist").addEventListener("click",e=>{
   const b=e.target.closest("[data-m]");if(!b)return;const m=members.get(b.dataset.m);if(!m)return;
   const id=b.dataset.m;del(id,"members");toast(`「${m.name}」をメンバーから外しました`,()=>put(id,m,"members"));
 });
-$("who").addEventListener("change",()=>ls.set("sl-who",$("who").value));
 function toast(msg,fn){$("tmsg").textContent=msg;undoFn=fn;$("undo").hidden=!fn;$("toast").style.display="flex";clearTimeout(tt);tt=setTimeout(()=>$("toast").style.display="none",6000)}
 $("undo").addEventListener("click",()=>{undoFn&&undoFn();undoFn=null;$("toast").style.display="none"});
 
@@ -356,7 +402,7 @@ $("q").addEventListener("input",render);
 let pick=null; // {cur,home,done(name|null)}
 function fillPick(){
   const names=mnames();
-  $("bm").innerHTML=names.map(n=>`<button type="button" data-n="${esc(n)}" class="${pick&&pick.home&&pick.cur===n?"on":""}">${esc(n)}</button>`).join("")+
+  $("bm").innerHTML=names.map(n=>`<button type="button" data-n="${esc(n)}" class="${pick&&pick.home&&pick.cur===n?"on":""}">${esc(n)}${n===me()?'<span class="me">自分</span>':""}</button>`).join("")+
     `<button type="button" data-n="" class="none${pick&&pick.home&&!pick.cur?" on":""}">まだ決めない</button>`;
 }
 function openPick(title,cur,home,done){
@@ -544,10 +590,10 @@ function openList(id){
   listId=id;rev=-1;items=new Map();members=new Map();render();renderMembers();
   ls.set("sl-last",id);
   if(location.hash!=="#"+id)history.replaceState(null,"","#"+id);
-  $("start").hidden=true;$("app").hidden=false;$("share").hidden=false;
+  $("start").hidden=true;$("app").hidden=false;$("share").hidden=false;$("mebtn").hidden=false;asked=false;
   status("読み込み中…");sync();
 }
-function showStart(){listId="";$("app").hidden=true;$("share").hidden=true;$("start").hidden=false;status("リストがまだありません")}
+function showStart(){listId="";$("app").hidden=true;$("share").hidden=true;$("mebtn").hidden=true;$("start").hidden=false;status("リストがまだありません")}
 $("newl").addEventListener("click",async()=>{
   $("newl").disabled=true;$("startmsg").textContent="作っています…";
   try{const j=await call("create");openList(j.list);}
