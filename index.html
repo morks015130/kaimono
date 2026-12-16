@@ -15,7 +15,12 @@
 [hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Zen Maru Gothic","Hiragino Maru Gothic ProN",system-ui,sans-serif;overflow-x:clip}
 header{background:var(--redd);color:#fff;padding:28px 16px 84px}
-.w{max-width:1120px;margin:0 auto}
+.w{max-width:848px;margin:0 auto;position:relative}
+h1{padding-right:60px}
+#membtn{position:absolute;top:0;right:0;width:48px;height:48px;border-radius:50%;background:#fff;color:#8f2414;display:grid;place-items:center;padding:0;box-shadow:0 4px 12px #0003}
+#membtn[hidden]{display:none}
+#mcount{position:absolute;top:-4px;right:-4px;min-width:20px;height:20px;padding:0 5px;border-radius:99px;background:var(--yel);color:#221a17;font-size:12px;line-height:20px;text-align:center}
+#mcount:empty{display:none}
 h1{font-size:clamp(32px,7vw,48px);line-height:1.05;margin:0 0 8px;font-weight:900}
 .sub{margin:0;opacity:.92;font-size:15px}
 .hb{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
@@ -26,11 +31,8 @@ h1{font-size:clamp(32px,7vw,48px);line-height:1.05;margin:0 0 8px;font-weight:90
 #start p{margin:0 0 16px;color:var(--mut)}
 #newl{background:var(--red);color:#fff;padding:0 22px;min-height:48px}
 #st{display:inline-block;background:#0003;border-radius:99px;padding:2px 12px;font-size:13px}
-.lay{max-width:1120px;margin:-60px auto 0;padding:0 16px 120px;display:grid;gap:14px}
+.lay{max-width:880px;margin:-60px auto 0;padding:0 16px 120px;display:grid;gap:14px}
 main{min-width:0}
-@media(min-width:860px){.lay{grid-template-columns:270px minmax(0,1fr);gap:24px;align-items:start}
-#mem{position:sticky;top:16px;max-height:calc(100vh - 32px);overflow:auto}
-#mlist{flex-direction:column}.mchip{justify-content:space-between}}
 #f{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:14px;display:grid;grid-template-columns:minmax(0,1fr) 84px;gap:10px;box-shadow:0 8px 24px #0002}
 input,select,button{font:inherit;font-size:16px;color:inherit}
 input,select{min-height:48px;border:2px solid var(--line);border-radius:12px;padding:0 12px;background:var(--bg);width:100%}
@@ -79,13 +81,13 @@ dialog p{margin:0 0 12px;color:var(--mut);font-size:14px}
 #bm .none{font-weight:500;color:var(--mut)}
 .bnew{display:flex;gap:8px;margin-top:12px}
 #bnewb,#madd,#mnewb{flex:none;background:#2e7fb8;color:#fff;padding:0 16px}
-#mem{background:light-dark(#e8f1f8,#16232d);border:2px solid light-dark(#cfe0ee,#24384a);border-radius:20px;padding:16px;box-shadow:0 8px 24px #0002}
+
 #mem .hint{font-size:13px;color:var(--mut);margin:12px 0 0}
-#mem h3{margin:0 0 10px;font-size:17px}
+#mem h3{margin:0 0 12px;font-size:18px}
 #mlist{display:flex;flex-wrap:wrap;gap:8px}
-.mchip{display:inline-flex;align-items:center;background:#2e7fb8;color:#fff;border-radius:99px;padding-left:16px;font-weight:700;max-width:100%}
+.mchip{display:inline-flex;align-items:center;background:#2e7fb8;color:#fff;border-radius:99px;padding-left:12px;font-weight:700;font-size:14px;max-width:100%}
 .mchip span{overflow-wrap:anywhere}
-.mchip button{background:transparent;color:#fff;width:44px;font-size:20px;line-height:1}
+.mchip button{background:transparent;color:#fff;width:34px;min-height:34px;font-size:16px;line-height:1}
 .mnone{color:var(--mut);font-size:14px;margin:0}
 #mf{display:flex;gap:8px;margin-top:12px}
 h2.hm{color:#2e7fb8}
@@ -112,13 +114,10 @@ h2.hm{color:#2e7fb8}
 @media(max-width:480px){.row2{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}#add{grid-column:1/-1}}
 summary{list-style:none;cursor:pointer;min-height:32px;display:flex;align-items:center}
 summary::-webkit-details-marker{display:none}
-#mem summary h3,#ai summary h3{margin:0;flex:1;display:flex;align-items:center;gap:10px;min-width:0}
+#ai summary h3{margin:0;flex:1;display:flex;align-items:center;gap:10px;min-width:0}
 summary h3::after{content:"";flex:none;margin-left:auto;width:8px;height:8px;border:solid var(--mut);border-width:0 2px 2px 0;transform:rotate(45deg) translate(-2px,-2px)}
 details[open] summary h3::after{transform:rotate(-135deg) translate(-2px,-2px)}
 details[open]>summary{margin-bottom:10px}
-#msum{font-size:14px;font-weight:500;color:var(--mut);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
-#memd[open] #msum{display:none}
-#mem summary h3{white-space:nowrap}
 .tools{display:contents}
 #q{min-height:38px;border-width:1.5px;border-radius:10px}
 #f{padding:10px;gap:8px;border-radius:16px}#f input,#f select,#af input,#af select{min-height:40px;border-width:1.5px;border-radius:10px}
@@ -136,9 +135,9 @@ details[open]>summary{margin-bottom:10px}
 .empty button{margin-top:12px;background:#2e7fb8;color:#fff;padding:0 18px}
 .qn{display:none}
 @media(max-width:560px){
-header{padding:16px 16px 60px}h1{font-size:26px;margin:0}.sub{display:none}.hb{margin-top:8px}#share{min-height:36px;font-size:14px}
+header{padding:16px 16px 60px}h1{font-size:26px;margin:0;padding-right:52px}#membtn{width:44px;height:44px}.sub{display:none}.hb{margin-top:8px}#share{min-height:36px;font-size:14px}
 .lay{margin-top:-46px;gap:10px}
-#mem,#ai{padding:12px 14px}#ai{margin-top:10px}
+#ai{padding:12px 14px}#ai{margin-top:10px}
 #f{grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:8px;padding:12px}.row2{display:contents}#add{grid-column:auto}
 .tabs{top:4px;margin-top:12px}.tabs button{font-size:12px;padding:2px 4px}.tabs b{display:block;margin:0;font-size:11px}
 .bar{margin:16px 0 4px}#q{flex:1 1 100%}
@@ -160,6 +159,7 @@ li{grid-template-columns:40px minmax(0,1fr);grid-template-areas:"ck tx" "ck ctl"
 </head>
 <body>
 <header><div class="w">
+<button id="membtn" type="button" hidden aria-label="メンバー"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.3c2.2.7 3.5 2.8 3.5 5.7"/></svg><span id="mcount"></span></button>
 <h1>みんなの買い物リスト</h1>
 <p class="sub">このリストのリンクを持っている人なら、誰でもサインインなしで追加・チェックできます。</p>
 <div class="hb"><span id="st">接続中…</span><button id="mebtn" type="button" hidden></button><button id="share" type="button" hidden>招待リンクをコピー</button></div>
@@ -171,12 +171,6 @@ li{grid-template-columns:40px minmax(0,1fr);grid-template-areas:"ck tx" "ck ctl"
 <p id="startmsg" style="margin:12px 0 0"></p>
 </div></section>
 <div class="lay" id="app" hidden>
-<aside id="mem" aria-label="メンバー"><details id="memd">
-<summary><h3>メンバー<span id="msum"></span></h3></summary>
-<div id="mlist"></div>
-<form id="mf" autocomplete="off"><input id="mname" placeholder="名前を入力" maxlength="20" aria-label="メンバーの名前" required><button id="madd" type="submit">追加</button></form>
-<p class="hint">ここに登録した人から、「家にある」の担当を選べます。</p>
-</details></aside>
 <main>
 <form id="f" autocomplete="off">
 <input id="name" placeholder="買うもの(例:牛乳)" maxlength="60" required aria-label="品名">
@@ -240,6 +234,13 @@ li{grid-template-columns:40px minmax(0,1fr);grid-template-areas:"ck tx" "ck ctl"
 <div id="mm"></div>
 <div class="bnew"><input id="mnew" placeholder="ここにいなければ名前を入力" maxlength="20" aria-label="あなたの名前"><button id="mnewb" type="button">これが自分</button></div>
 <div class="sugbar"><button class="ghost" id="mcl" type="button">あとで</button></div>
+</dialog>
+<dialog id="mem" aria-labelledby="memt">
+<h3 id="memt">メンバー</h3>
+<div id="mlist"></div>
+<form id="mf" autocomplete="off"><input id="mname" placeholder="名前を入力" maxlength="20" aria-label="メンバーの名前" required><button id="madd" type="submit">追加</button></form>
+<p class="hint">ここに登録した人から、「家にある」の担当を選べます。</p>
+<div class="sugbar"><button class="ghost" id="memcl" type="button">閉じる</button></div>
 </dialog>
 <div id="toast" role="status"><span id="tmsg"></span><button id="undo" type="button">元に戻す</button></div>
 <script>
@@ -360,6 +361,9 @@ $("mnewb").addEventListener("click",()=>{const n=$("mnew").value.trim().slice(0,
 $("mnew").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();$("mnewb").click()}});
 $("mcl").addEventListener("click",closeMe);
 $("mebtn").addEventListener("click",openMe);
+$("membtn").addEventListener("click",()=>{try{$("mem").showModal()}catch(e){$("mem").setAttribute("open","")}});
+$("memcl").addEventListener("click",()=>{try{$("mem").close()}catch(e){$("mem").removeAttribute("open")}});
+for(const d of ["mem","md","bd","ed"])$(d).addEventListener("click",e=>{if(e.target===e.currentTarget){const r=e.currentTarget.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)e.currentTarget.close()}});
 $("list").addEventListener("click",e=>{if(e.target.closest("[data-me]"))openMe()});
 document.querySelector(".tabs").addEventListener("click",e=>{const b=e.target.closest("[data-tab]");if(!b)return;tab=b.dataset.tab;ls.set("sl-tab",tab);render();const t=document.querySelector(".tabs");if(t.getBoundingClientRect().top<30)scrollTo({top:$("list").getBoundingClientRect().top+scrollY-t.offsetHeight-20})});
 let lastM=null;
@@ -368,7 +372,7 @@ function renderMembers(){
   const my=me();
   $("mebtn").textContent=my?`あなた:${my}`:"自分の名前を選ぶ";
   $("mlist").innerHTML=list.length?list.map(([id,m])=>`<span class="mchip"><span>${esc(m.name)}${m.name===my?'<span class="me">自分</span>':""}</span><button type="button" data-m="${esc(id)}" aria-label="${esc(m.name)}をメンバーから外す">×</button></span>`).join(""):`<p class="mnone">まだメンバーがいません。一緒に使う人の名前を追加してください。</p>`;
-  $("msum").textContent=list.length?`${list.length}人 ・ `+list.map(([,m])=>m.name).join("・"):"まだいません(タップして追加)";
+  $("mcount").textContent=list.length||"";$("membtn").setAttribute("aria-label",`メンバー(${list.length}人)`);
   const names=mnames(),sig=names.join("\n");
   if(sig!==lastM){
     lastM=sig;
@@ -550,7 +554,7 @@ $("srv").innerHTML=[1,2,3,4,5,6,8,10].map(n=>`<option value="${n}">${n}人前</o
 $("srv").value=ls.get("sl-srv")||"2";
 const sample=true;let sug=[],ac=null;
 const aimsg=t=>$("aimsg").textContent=t;
-$("memd").open=$("aid").open=matchMedia("(min-width:561px)").matches;
+$("aid").open=matchMedia("(min-width:561px)").matches;
 $("ai").hidden=false;$("svfill").hidden=!showSv;
 $("af").addEventListener("submit",async e=>{
   e.preventDefault();
@@ -601,10 +605,10 @@ function openList(id){
   listId=id;rev=-1;items=new Map();members=new Map();render();renderMembers();
   ls.set("sl-last",id);
   if(location.hash!=="#"+id)history.replaceState(null,"","#"+id);
-  $("start").hidden=true;$("app").hidden=false;$("share").hidden=false;$("mebtn").hidden=false;asked=false;
+  $("start").hidden=true;$("app").hidden=false;$("share").hidden=false;$("mebtn").hidden=false;$("membtn").hidden=false;asked=false;
   status("読み込み中…");sync();
 }
-function showStart(){listId="";$("app").hidden=true;$("share").hidden=true;$("mebtn").hidden=true;$("start").hidden=false;status("リストがまだありません")}
+function showStart(){listId="";$("app").hidden=true;$("share").hidden=true;$("mebtn").hidden=true;$("membtn").hidden=true;$("start").hidden=false;status("リストがまだありません")}
 $("newl").addEventListener("click",async()=>{
   $("newl").disabled=true;$("startmsg").textContent="作っています…";
   try{const j=await call("create");openList(j.list);}
