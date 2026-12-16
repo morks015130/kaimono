@@ -19,8 +19,6 @@ header{background:var(--redd);color:#fff;padding:28px 16px 84px}
 h1{padding-right:60px}
 #membtn{position:absolute;top:0;right:0;width:48px;height:48px;border-radius:50%;background:#fff;color:#8f2414;display:grid;place-items:center;padding:0;box-shadow:0 4px 12px #0003}
 #membtn[hidden]{display:none}
-#mcount{position:absolute;top:-4px;right:-4px;min-width:20px;height:20px;padding:0 5px;border-radius:99px;background:var(--yel);color:#221a17;font-size:12px;line-height:20px;text-align:center}
-#mcount:empty{display:none}
 h1{font-size:clamp(32px,7vw,48px);line-height:1.05;margin:0 0 8px;font-weight:900}
 .sub{margin:0;opacity:.92;font-size:15px}
 .hb{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
@@ -85,9 +83,10 @@ dialog p{margin:0 0 12px;color:var(--mut);font-size:14px}
 #mem .hint{font-size:13px;color:var(--mut);margin:12px 0 0}
 #mem h3{margin:0 0 12px;font-size:18px}
 #mlist{display:flex;flex-wrap:wrap;gap:8px}
-.mchip{display:inline-flex;align-items:center;background:#2e7fb8;color:#fff;border-radius:99px;padding-left:12px;font-weight:700;font-size:14px;max-width:100%}
+.mchip{display:inline-flex;align-items:center;background:transparent;color:#2e7fb8;border:2px solid #2e7fb8;border-radius:99px;font-weight:700;font-size:14px;max-width:100%}
+.mchip.mine{background:#2e7fb8;color:#fff}
 .mchip span{overflow-wrap:anywhere}
-.mchip button{background:transparent;color:#fff;width:34px;min-height:34px;font-size:16px;line-height:1}
+.mchip button{background:transparent;color:inherit;min-height:32px;line-height:1;font-size:14px}.mchip .mn{padding:0 2px 0 12px;overflow-wrap:anywhere;text-align:start}.mchip .mx{width:32px;font-size:16px}
 .mnone{color:var(--mut);font-size:14px;margin:0}
 #mf{display:flex;gap:8px;margin-top:12px}
 h2.hm{color:#2e7fb8}
@@ -125,7 +124,6 @@ details[open]>summary{margin-bottom:10px}
 @media(min-width:561px){#f{grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(8.5em,1fr) auto}#f #name{grid-column:auto}.row2{display:contents}}#add,#go{min-height:40px}
 #ai{padding:10px 12px;border-radius:16px}#ai h3{font-size:15px}#aimsg{font-size:12px;margin-top:8px}.aif{gap:8px}
 .tools .ghost{min-height:30px;font-size:12px;padding:0 10px;border-width:1.5px;white-space:nowrap}
-#mebtn{background:#0003;color:#fff;border:2px solid #fff8;padding:0 14px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .me{display:inline-block;font-size:12px;background:#2e7fb8;color:#fff;border-radius:6px;padding:0 6px;margin-inline-start:6px;vertical-align:2px}
 .mchip .me{background:#fff;color:#2e7fb8}
 .tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:4px;margin:14px 0 6px;position:sticky;top:8px;z-index:5;box-shadow:0 4px 12px #0001}
@@ -159,10 +157,10 @@ li{grid-template-columns:40px minmax(0,1fr);grid-template-areas:"ck tx" "ck ctl"
 </head>
 <body>
 <header><div class="w">
-<button id="membtn" type="button" hidden aria-label="メンバー"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.3c2.2.7 3.5 2.8 3.5 5.7"/></svg><span id="mcount"></span></button>
+<button id="membtn" type="button" hidden aria-label="メンバー"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.3c2.2.7 3.5 2.8 3.5 5.7"/></svg></button>
 <h1>みんなの買い物リスト</h1>
 <p class="sub">このリストのリンクを持っている人なら、誰でもサインインなしで追加・チェックできます。</p>
-<div class="hb"><span id="st">接続中…</span><button id="mebtn" type="button" hidden></button><button id="share" type="button" hidden>招待リンクをコピー</button></div>
+<div class="hb"><span id="st">接続中…</span><button id="share" type="button" hidden>招待リンクをコピー</button></div>
 </div></header>
 <section id="start" hidden><div>
 <h2>リストを作りましょう</h2>
@@ -239,7 +237,7 @@ li{grid-template-columns:40px minmax(0,1fr);grid-template-areas:"ck tx" "ck ctl"
 <h3 id="memt">メンバー</h3>
 <div id="mlist"></div>
 <form id="mf" autocomplete="off"><input id="mname" placeholder="名前を入力" maxlength="20" aria-label="メンバーの名前" required><button id="madd" type="submit">追加</button></form>
-<p class="hint">ここに登録した人から、「家にある」の担当を選べます。</p>
+<p class="hint">名前を押すと、その人を「自分」にできます。ここに登録した人から「家にある」の担当を選べます。</p>
 <div class="sugbar"><button class="ghost" id="memcl" type="button">閉じる</button></div>
 </dialog>
 <div id="toast" role="status"><span id="tmsg"></span><button id="undo" type="button">元に戻す</button></div>
@@ -360,7 +358,6 @@ $("mm").addEventListener("click",e=>{const b=e.target.closest("[data-n]");if(!b)
 $("mnewb").addEventListener("click",()=>{const n=$("mnew").value.trim().slice(0,20);if(!n)return;addMember(n);setMe(n);closeMe();toast(`「${n}」として使います`,null)});
 $("mnew").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();$("mnewb").click()}});
 $("mcl").addEventListener("click",closeMe);
-$("mebtn").addEventListener("click",openMe);
 $("membtn").addEventListener("click",()=>{try{$("mem").showModal()}catch(e){$("mem").setAttribute("open","")}});
 $("memcl").addEventListener("click",()=>{try{$("mem").close()}catch(e){$("mem").removeAttribute("open")}});
 for(const d of ["mem","md","bd","ed"])$(d).addEventListener("click",e=>{if(e.target===e.currentTarget){const r=e.currentTarget.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)e.currentTarget.close()}});
@@ -370,9 +367,8 @@ let lastM=null;
 function renderMembers(){
   const list=[...members].sort((a,b)=>a[1].at-b[1].at);
   const my=me();
-  $("mebtn").textContent=my?`あなた:${my}`:"自分の名前を選ぶ";
-  $("mlist").innerHTML=list.length?list.map(([id,m])=>`<span class="mchip"><span>${esc(m.name)}${m.name===my?'<span class="me">自分</span>':""}</span><button type="button" data-m="${esc(id)}" aria-label="${esc(m.name)}をメンバーから外す">×</button></span>`).join(""):`<p class="mnone">まだメンバーがいません。一緒に使う人の名前を追加してください。</p>`;
-  $("mcount").textContent=list.length||"";$("membtn").setAttribute("aria-label",`メンバー(${list.length}人)`);
+  $("mlist").innerHTML=list.length?list.map(([id,m])=>`<span class="mchip${m.name===my?" mine":""}"><button type="button" class="mn" data-self="${esc(m.name)}" aria-label="${esc(m.name)}を自分にする">${esc(m.name)}${m.name===my?'<span class="me">自分</span>':""}</button><button type="button" class="mx" data-m="${esc(id)}" aria-label="${esc(m.name)}をメンバーから外す">×</button></span>`).join(""):`<p class="mnone">まだメンバーがいません。一緒に使う人の名前を追加してください。</p>`;
+  $("membtn").setAttribute("aria-label",`メンバー(${list.length}人)`);
   const names=mnames(),sig=names.join("\n");
   if(sig!==lastM){
     lastM=sig;
@@ -389,6 +385,7 @@ function addMember(name){
 }
 $("mf").addEventListener("submit",e=>{e.preventDefault();if(addMember($("mname").value)){$("mname").value="";$("mname").focus()}});
 $("mlist").addEventListener("click",e=>{
+  const sf=e.target.closest("[data-self]");if(sf){const n=sf.dataset.self;if(n!==me()){setMe(n);toast(`「${n}」を自分にしました`,null)}return}
   const b=e.target.closest("[data-m]");if(!b)return;const m=members.get(b.dataset.m);if(!m)return;
   const id=b.dataset.m;del(id,"members");toast(`「${m.name}」をメンバーから外しました`,()=>put(id,m,"members"));
 });
@@ -605,10 +602,10 @@ function openList(id){
   listId=id;rev=-1;items=new Map();members=new Map();render();renderMembers();
   ls.set("sl-last",id);
   if(location.hash!=="#"+id)history.replaceState(null,"","#"+id);
-  $("start").hidden=true;$("app").hidden=false;$("share").hidden=false;$("mebtn").hidden=false;$("membtn").hidden=false;asked=false;
+  $("start").hidden=true;$("app").hidden=false;$("share").hidden=false;$("membtn").hidden=false;asked=false;
   status("読み込み中…");sync();
 }
-function showStart(){listId="";$("app").hidden=true;$("share").hidden=true;$("mebtn").hidden=true;$("membtn").hidden=true;$("start").hidden=false;status("リストがまだありません")}
+function showStart(){listId="";$("app").hidden=true;$("share").hidden=true;$("membtn").hidden=true;$("start").hidden=false;status("リストがまだありません")}
 $("newl").addEventListener("click",async()=>{
   $("newl").disabled=true;$("startmsg").textContent="作っています…";
   try{const j=await call("create");openList(j.list);}
